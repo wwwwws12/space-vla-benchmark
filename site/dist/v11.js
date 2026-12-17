@@ -151,9 +151,12 @@
    all('.policy-row').forEach(row=>{
      const label=row.dataset.values.split(' ')[(light==='second'?4:0)+measure];
      const bar=$('.track i',row);
-     bar.style.width=(100*parseFloat(label)/(measure===3?30:100))+'%';
+     const empty=label==='NA';
+     row.classList.toggle('unmeasured',empty);
+     bar.parentElement.hidden=empty;
+     bar.style.width=empty?'0%':(100*parseFloat(label)/(measure===3?30:100))+'%';
      $('.measure-label',row).textContent=opt.textContent;
-     $('.policy-value strong',row).textContent=label;
+     $('.policy-value strong',row).textContent=empty?t('Not evaluated','未评测'):label;
    });
  }
  options.forEach(button=>button.addEventListener('click',()=>{
@@ -164,20 +167,28 @@
    const appear=new IntersectionObserver(entries=>{
     if(!entries[0].isIntersecting)return;
     all('.policy-row').forEach((row,i)=>{
-       animate($('.track i',row),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],i*80,650);
-       animate($('.policy-name svg',row),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],i*80);
+       animate($('.track i',row),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],i*36,650);
+       animate($('.policy-name img',row),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],i*36);
     });
     appear.disconnect();
    },{threshold:.12});appear.observe($('#policy-comparison'));
  }
- function followLink(){
-   const target=document.getElementById(location.hash.slice(1));
-   if(!target||!target.closest('details.policy-more'))return;
-   let node=target;
-   while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement}
-   requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ const scopes=all('[data-scope]');
+ function showScope(scope,fromGraph=false){
+   press(scopes,b=>b.dataset.scope===scope);
+   all('[data-evidence]').forEach(group=>{
+     group.hidden=scope!=='all'&&group.dataset.evidence!==scope;
+     if(!group.hidden&&!fromGraph)intro(group);
+   });
  }
- window.addEventListener('hashchange',followLink);followLink();
+ scopes.forEach(b=>b.addEventListener('click',()=>showScope(b.dataset.scope)));
+ all('[data-go]').forEach(a=>a.addEventListener('click',()=>showScope(a.dataset.go,true)));
+ function routeAnchor(){
+   if(['#stop-timing','#st-caption'].includes(location.hash)){
+     showScope('all',true);$('#v11-method').scrollIntoView({block:'start',behavior:'instant'});
+   }
+ }
+ window.addEventListener('hashchange',routeAnchor);routeAnchor();
 
  selectLight(url.searchParams.get('light')==='second'?'second':'baseline',false);
  if('IntersectionObserver' in window){
