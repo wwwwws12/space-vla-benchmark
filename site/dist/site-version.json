@@ -1,6 +1,7 @@
 {
   "version": "v1.1",
   "base": "V22",
+  "layout": "unified",
   "languages": [
     "en",
     "zh-CN"

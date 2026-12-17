@@ -12,7 +12,7 @@
   // Animate content blocks, never individual letters, table cells, video cards,
   // chart marks, SVG paths or the fixed navigation. Preserve their own motion.
   const selectors = [
-    '.numbers-band .stat-bar', '.demo-heading', '.demo-introduction', '.demo-carousel',
+    '.atlas-reveal', '.numbers-band .stat-bar', '.demo-heading', '.demo-introduction', '.demo-carousel',
     'main .section-head', '.reading-column > .prose > p',
     '.inline-resources', '.environment-nav',
     '.environment-panel > .environment-description', '.environment-pair',
@@ -29,7 +29,7 @@
     '.reading-column > .text-link',
     '.footer-main', '.footer-bottom'
   ].join(',');
-  const visual = '.demo-carousel,.environment-pair,.dataset-table,' +
+  const visual = '.atlas-frame,.demo-carousel,.environment-pair,.dataset-table,' +
     '.stop-example,.architecture-map,.chart-card,.method-explorer,.heatmap,.download-catalog,.code-panel';
   const candidates = [...document.querySelectorAll(selectors)];
   const chosen = new Set(candidates);
