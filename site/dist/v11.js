@@ -75,6 +75,148 @@
    btn.addEventListener('click',()=>family(key,true));
  });
  family('A',false);
+// Mixed route counts refer to distinct routes. The map is schematic.
+ const splitTotals={"all": [540, 360, {"A": 360, "B": 225, "C": 135, "D": 90, "E": 90}], "dev": [108, 72, {"A": 72, "B": 45, "C": 27, "D": 18, "E": 18}], "test": [432, 288, {"A": 288, "B": 180, "C": 108, "D": 72, "E": 72}]};
+ function routeSet(key){
+   const [yes,no,counts]=splitTotals[key];
+   press(all('[data-route-set]'),b=>b.dataset.routeSet===key);
+   $('#mix-count').textContent=t((yes+no)+' routes   ·   '+yes+' stop   /   '+no+' continue',(yes+no)+' 条路线   ·   应停 '+yes+' 条   /   不应停 '+no+' 条');
+   for(const button of all('[data-family]')){
+     const code=button.dataset.family,n=counts[code];
+     $('strong',button).textContent=n;
+     button.setAttribute('aria-label',code+' · '+$('span',button).textContent+' · '+n);
+     $('i',button).style.setProperty('--ratio',n/counts.A);
+   }
+ }
+ all('[data-route-set]').forEach(b=>b.addEventListener('click',()=>routeSet(b.dataset.routeSet)));
+ routeSet('all');
+ // Each sample uses the public development clip and the timing of its saved frames.
+ function passExample(){
+   const clips=window.SPACE_VIDEO_CONTEXT.clips;
+   const box=$('#approach'),video=$('#pass-video'),slider=$('#pass-seek'),graph=$('#pass-graph'),btn=$('#pass-play'),note=$('#pass-buffer');
+   const targets={mars:t('Blue container','蓝色集装箱'),moon:t('Lunar lander','月球着陆器'),cabin:t('Yellow Astrobee','黄色 Astrobee 机器人')};
+   let frames,curr,idx,marks,radius,animation,pointX,pointY,started=false,objectUrl=null,pending=null,auto=false;
+   function plot(){
+     const last=frames.length-1,top=12,bottom=152,tick=radius===20?20:1;
+     const ceiling=Math.ceil(Math.max(...frames.map(f=>f.distance_m))/tick)*tick;
+     pointX=i=>42+i*406/last;
+     pointY=d=>bottom-(bottom-top)*d/ceiling;
+     const left=pointX(marks.enter-.5),right=pointX(marks.exit-.5);
+     let svg='<rect x="'+left+'" y="6" width="'+(right-left)+'" height="147" rx="4" fill="#f8e9de"/>';
+     for(const v of [0,radius,ceiling/2,ceiling]){
+       const y=pointY(v);
+       svg+='<path d="M42 '+y+'H448" '+(v===radius?'stroke="#99482d" stroke-dasharray="5 4"':'stroke="#d9e2e6"')+'/><text x="34" y="'+(y+5)+'" text-anchor="end">'+v+'</text>';
+     }
+     for(const i of [0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])svg+='<text x="'+pointX(i)+'" y="176" text-anchor="middle">'+i+'</text>';
+     svg+='<path fill="none" stroke="#29475c" stroke-width="2.5" stroke-linejoin="round" d="M'+frames.map((f,i)=>pointX(i)+','+pointY(f.distance_m)).join(' L')+'"/>';
+     frames.forEach((f,i)=>svg+='<circle r="2.7" cx="'+pointX(i)+'" cy="'+pointY(f.distance_m)+'" fill="'+(f.inside_R?'#99482d':'#29475c')+'"/>');
+     graph.innerHTML=svg+'<path id="pass-line" stroke="#526575" stroke-dasharray="2 3"/><circle id="pass-dot" r="6.2" stroke="white" stroke-width="2.2"/>';
+   }
+   function render(i,seek){
+     const f=frames[i],x=pointX(i),y=pointY(f.distance_m);
+     idx=i;slider.value=i;
+     $('#pass-line').setAttribute('d','M'+x+' 6V152');
+     const dot=$('#pass-dot');
+     dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+     dot.setAttribute('fill',f.inside_R?'#99482d':'#153953');
+     $('#pass-distance').textContent=f.distance_m.toFixed(2)+' m';
+     $('#pass-state').textContent=f.inside_R?t('In range','成功区内'):i<marks.enter?t('Too early','尚未进入'):t('Too late','已经驶离');
+     box.classList.toggle('pass-in',f.inside_R);
+     $('#pass-frame').textContent=t('Frame '+i+' / '+slider.max,'第 '+i+' 帧 / '+slider.max);
+     slider.setAttribute('aria-valuetext',$('#pass-frame').textContent+' · '+$('#pass-distance').textContent+' · '+$('#pass-state').textContent);
+     press(all('[data-pass-mark]'),b=>marks[b.dataset.passMark]===i);
+     if(seek)sync();
+   }
+   function sync(){
+     if(video.readyState>0&&!video.error&&video.paused){
+       const f=frames[idx];
+       video.currentTime=(f.start_ms+f.end_ms)/2000;
+     }
+   }
+   function hint(str){note.hidden=!str;note.textContent=str}
+   function stopFilm(){
+     auto=false;video.pause();cancelAnimationFrame(animation);
+     btn.setAttribute('aria-label',t('Play recording','播放记录'));
+     $('path',btn).setAttribute('d','M5 2L18 10L5 18Z');
+   }
+   function unavailable(){
+     stopFilm();started=false;hint(t('Video unavailable · Use the chart','画面暂不可用 · 可查看曲线'));
+   }
+   // Make the complete short clip seekable even on hosts without HTTP byte ranges.
+   async function loadFilm(){
+     if(started)return;
+     started=true;
+     hint(t('Loading footage…','正在加载画面…'));
+     const op=pending=new AbortController();
+     try{
+       const resp=await fetch('videos/'+curr+'-dev.mp4',{signal:op.signal});
+       if(!resp.ok)throw Error('clip');
+       const blob=await resp.blob();
+       if(pending!==op)return;
+       if(objectUrl)URL.revokeObjectURL(objectUrl);
+       objectUrl=URL.createObjectURL(blob);
+       video.preload='auto';video.src=objectUrl;video.load();
+     }catch(e){if(pending===op)unavailable()}
+   }
+   function go(i){
+     stopFilm();loadFilm();render(i,true);
+     if(video.readyState<2&&!video.error)hint(t('Loading footage…','正在加载画面…'));
+   }
+   function change(world){
+     stopFilm();pending?.abort();pending=null;started=false;curr=world;
+     if(objectUrl)URL.revokeObjectURL(objectUrl);
+     objectUrl=null;
+     video.poster='videos/'+curr+'-start.png';
+     video.removeAttribute('src');video.load();hint('');
+     press(all('[data-pass-world]'),b=>b.dataset.passWorld===world);
+     const c=clips.find(v=>v.world===world);
+     frames=c.frames;slider.max=frames.length-1;radius=c.success_radius_m;
+     const ids=frames.filter(f=>f.inside_R).map(f=>f.frame_idx);
+     marks={enter:ids[0],exit:ids.at(-1)+1,closest:frames.reduce((x,y)=>x.distance_m<=y.distance_m?x:y).frame_idx};
+     $('#pass-label').textContent=targets[world]+'  ·  R = '+radius+' m';
+     const band=ids[0]+'–'+ids.at(-1);
+     $('#pass-band').textContent=t('Frames '+band+' · '+ids.length+' in range','第 '+band+' 帧 · 共 '+ids.length+' 帧');
+     plot();render(0,false);intro(graph);
+   }
+   function tickFilm(){
+     if(video.paused)return;
+     const i=frames.findIndex(f=>video.currentTime*1000<f.end_ms);
+     if(i!==idx&&i>=0)render(i,false);
+     animation=requestAnimationFrame(tickFilm);
+   }
+   video.addEventListener('loadedmetadata',()=>{
+     if(!started)return;
+     sync();
+     if(auto)begin();
+   });
+   video.addEventListener('seeked',()=>hint(''));
+   video.addEventListener('loadeddata',()=>{if(!video.seeking)hint('')});
+   video.addEventListener('playing',()=>{hint('');cancelAnimationFrame(animation);tickFilm()});
+   video.addEventListener('waiting',()=>hint(t('Loading footage…','正在加载画面…')));
+   video.addEventListener('error',()=>{if(started)unavailable()});
+   video.addEventListener('ended',()=>{stopFilm();render(frames.length-1,false)});
+   function begin(){
+     video.play().catch(err=>{if(err.name!=='AbortError')unavailable()});
+   }
+   btn.addEventListener('click',()=>{
+     if(auto||!video.paused){stopFilm();return}
+     if(idx===frames.length-1){render(0,false);if(video.readyState>0)video.currentTime=0}
+     auto=true;loadFilm();
+     btn.setAttribute('aria-label',t('Pause','暂停'));
+     $('path',btn).setAttribute('d','M4 2H8V18H4ZM12 2H16V18H12Z');
+     if(video.readyState>0)begin();
+   });
+   slider.addEventListener('input',()=>go(+slider.value));
+   graph.addEventListener('click',e=>{const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse());go(Math.min(frames.length-1,Math.max(0,Math.round((pt.x-42)*(frames.length-1)/406))))});
+   all('[data-pass-world]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.passWorld)));
+   all('[data-pass-mark]').forEach(b=>b.addEventListener('click',()=>go(marks[b.dataset.passMark])));
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFilm()});
+   if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stopFilm()}).observe(box);
+   change('mars');
+ }
+ if(window.SPACE_VIDEO_CONTEXT?.clips)passExample();
+
+
  play.addEventListener('click',()=>raf?stop():start());
  seek.addEventListener('input',()=>{played=true;stop();draw(Number(seek.value)/1000)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});

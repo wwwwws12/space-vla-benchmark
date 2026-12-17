@@ -272,3 +272,71 @@
 @media(max-width:790px){.policy-row{grid-template-columns:1fr auto;gap:9px;padding:16px 0}.policy-name h5{font-size:16px}.policy-row p{line-height:1.65}.policy-row .policy-name{gap:8px}.policy-value strong{font-size:18px}.flow-nav>div{gap:2px 15px}.flow-nav a{font-size:14px}.unmeasured .policy-value strong{font-size:13px}}
 @media(max-width:570px){.evidence-tabs{display:grid;grid-template-columns:1fr 1fr}.evidence-tabs button{display:flex;align-items:center;justify-content:space-between;text-align:left}.policy-tools button{white-space:normal}.evidence-tabs button span{font-size:12px}.policy-value strong{font-size:17px}.policy-row .policy-value{min-width:59px}}
 @media(max-width:360px){.policy-name img{display:none}.policy-name h5{font-size:15px}.evidence-tabs button{font-size:12px}}
+
+/* Two tasks: recorded approach footage and the mixed route schematic. */
+#approach,#approach-results{scroll-margin-top:100px}
+.route-lead h3{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap}
+.route-lead h3 span{font-size:.71em;font-weight:600;color:var(--accent);letter-spacing:0}
+.route-lead h3 span::after{content:"";display:inline-block;vertical-align:middle;width:1.9em;height:1px;background:currentColor;margin-left:16px;opacity:.65}
+#mix-count{padding:13px 28px;border-bottom:1px solid #dce2e6;color:var(--blue);font-size:15px;line-height:1.65;font-weight:500;word-spacing:2px}
+.pass-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(18px,2.5vw,40px);padding:28px 28px 0}
+.pass-film{position:relative;background:#192936;overflow:hidden;aspect-ratio:16/9;border-radius:9px}
+#pass-video{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.pass-film span{position:absolute;bottom:0;left:0;width:100%;color:#fff;background:linear-gradient(transparent,#08141ee6);padding:38px 17px 13px;font-size:15px;font-weight:500}
+#pass-buffer{top:0;display:grid;place-items:center;background:#162433db;padding:10px}
+#pass-buffer[hidden]{display:none}
+.pass-plot{min-width:0}
+.pass-values,.pass-jumps,.pass-caption{display:flex;justify-content:space-between;align-items:center;gap:8px 15px;flex-wrap:wrap}
+.pass-values{margin-bottom:6px}
+.pass-values strong{font-size:clamp(23px,2.2vw,32px);font-weight:600;color:var(--ink);letter-spacing:-.025em;line-height:1.25}
+#pass-state{font-size:16px;font-weight:600;color:var(--muted)}
+.pass-in #pass-state,.pass-in .pass-values strong{color:var(--accent)}
+#pass-graph{width:100%;display:block;cursor:crosshair;overflow:visible;font:14px var(--sans);fill:var(--muted)}
+.pass-jumps{margin-top:12px;font-size:14px;color:var(--accent);font-weight:500}
+.pass-jumps button{font-size:14px;padding:5px 12px;min-height:34px}
+#pass-band::before{content:"";display:inline-block;width:11px;height:11px;border:1px solid #b47959;background:#f8e9de;margin-right:7px;border-radius:2px;vertical-align:baseline}
+.pass-controls{padding:20px 28px}
+#pass-play{border:0;cursor:pointer;display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--blue);color:white;border-radius:50%}
+#pass-play:hover{background:var(--blue-hover)}
+#pass-play:focus-visible{outline-offset:3px}
+#pass-frame{min-width:7.5em;font-size:15px}
+.pass-caption{padding:16px 28px;background:#f8fafb;border-top:1px solid #dce2e6;color:var(--muted);font-size:15px;line-height:1.7}
+.pass-caption a{font-weight:600;color:var(--blue);text-underline-offset:4px}
+.pass-caption a:hover{color:var(--accent);text-decoration:underline}
+@media(max-width:940px){
+ .pass-grid{padding:18px 18px 0;gap:16px;grid-template-columns:.96fr 1fr}
+ .pass-caption,.pass-controls{padding:14px 18px}
+ .pass-jumps button{padding:4px 9px}
+ #pass-graph{font-size:17px}
+}
+@media(max-width:780px){
+ .pass-grid{grid-template-columns:1fr}
+ .route-lead h3{display:block}
+ .route-lead h3 span{display:block;margin-bottom:8px}
+ #approach .atlas-top,#v11 .atlas-top{padding:15px 16px;gap:12px}
+ .pass-film span{padding:22px 12px 9px;font-size:13px}
+ #pass-graph{font-size:clamp(13px,2.3vw,20px)}
+ .pass-grid{padding:15px 15px 0}
+ .pass-controls,.pass-caption,#mix-count{padding:14px 15px;font-size:14px;word-spacing:0}
+ #pass-frame{min-width:6.8em;font-size:13px}
+ .pass-controls input{width:0}
+ .pass-jumps{gap:12px;margin-top:10px}
+ .route-counts .atlas-table table{white-space:normal;table-layout:fixed}
+ .route-counts .atlas-table :is(th,td){padding:10px 5px;font-size:14px}
+}
+@media(max-width:630px){
+ .route-counts .atlas-table table,.route-counts .atlas-table tbody{display:block}
+ .route-counts .atlas-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .route-counts .atlas-table tr{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px;gap:12px 6px;border-bottom:1px solid #dce2e6}
+ .route-counts .atlas-table tr:last-child{background:#f7f8f8;border:0}
+ .route-counts .atlas-table :is(th,td){background:transparent;padding:0;text-align:left;position:static;border:0;font-size:15px}
+ .route-counts .atlas-table th{font-weight:650;align-self:center}
+ .route-counts td:before{content:attr(data-heading);display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.4;margin-bottom:3px}
+ .route-counts td{display:flex;flex-direction:column;justify-content:flex-end}
+ .route-counts .atlas-top{gap:6px 12px}
+ #pass-graph{font-size:19px}
+ .pass-jumps .lab-switch,#approach .atlas-top .lab-switch,#v11 .atlas-top .lab-switch{display:flex;width:100%}
+ #approach .lab-switch button,#v11 .lab-switch button{flex:1;padding-inline:3px;min-height:38px}
+ #mix-count{font-size:13px}
+ .pass-jumps #pass-band{margin-inline:auto}
+}
