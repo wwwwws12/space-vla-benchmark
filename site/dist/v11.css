@@ -184,3 +184,59 @@
  .sv-row .sv-ci{justify-self:end}
  .sv-row .sv-axis,.sv-row .sv-plot{margin-right:4em}
 }
+
+/* Side-by-side comparison of policies on the same mixed test routes. */
+#policy-comparison{margin:24px 0 0}
+#policy-comparison .atlas-top h3{font-size:19px;margin:0}
+.policy-tools{display:flex;gap:30px;margin:0 28px;border-bottom:1px solid var(--line)}
+.policy-tools button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:500 16px/1.5 var(--sans);padding:16px 0 12px;cursor:pointer}
+.policy-tools button:is([aria-pressed=true],:hover){color:var(--accent);border-color:var(--accent)}
+#measure-note{font:400 15px/1.65 var(--sans);color:var(--muted);margin:18px 28px 0}
+.policy-row{display:grid;align-items:center;grid-template-columns:23% 1fr 23%;gap:32px;margin:0 28px;padding:26px 0}
+.policy-row+.policy-row{border-top:1px solid #dce2e6}
+.policy-row .policy-name{display:flex;align-items:center;gap:18px}
+.policy-name svg{flex:none;color:var(--blue)}
+.policy-row h4{font:650 22px/1.3 var(--sans);color:var(--ink);margin:0}
+.policy-name span,.measure-label{font:400 14px/1.6 var(--sans);color:var(--muted)}
+.policy-row p{font:400 16px/1.8 var(--sans);margin:0;color:var(--body)}
+.policy-value{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px}
+.policy-value strong{font:600 25px/1.3 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.policy-value .track{height:6px;grid-column:1/-1;background:#e1e8eb;border-radius:3px;overflow:hidden}
+.policy-value .track i{height:100%;display:block;background:var(--blue);border-radius:3px;transform-origin:left}
+.policy-row:hover .track i{background:var(--accent)}
+.policy-links{display:flex;gap:10px 25px;flex-wrap:wrap;margin:20px 0 36px}
+.policy-more{border-top:1px solid var(--line);margin:0}
+.policy-more>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;font:600 18px/1.5 var(--sans);color:var(--ink);padding:19px 0}
+.policy-more>summary::-webkit-details-marker{display:none}
+.policy-more>summary::after{content:"+";color:var(--blue);font:400 26px/1 var(--sans)}
+.policy-more[open]>summary::after{content:"−"}
+.policy-more>summary:hover{color:var(--accent)}
+.policy-more:last-child{border-bottom:1px solid var(--line)}
+.policy-more[open]{padding-bottom:24px}
+.policy-more #stop-timing,.policy-more .architecture-map{margin-top:12px;scroll-margin-top:96px}
+@media(prefers-reduced-motion:no-preference){
+ .policy-value .track i{transition:width .55s cubic-bezier(.16,1,.3,1),background-color .3s}
+ .policy-more[open]>:not(summary){animation:policy-open .38s ease-out}
+ @keyframes policy-open{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+@media(max-width:970px){
+ .policy-row{grid-template-columns:26% 1fr 24%;gap:18px;margin-inline:20px}
+ .policy-row .policy-name{gap:12px}
+ .policy-name svg{width:34px}
+ .policy-row h4{font-size:19px}
+ .policy-value strong{font-size:21px}
+ .policy-tools,#measure-note{margin-inline:20px}
+}
+@media(max-width:790px){
+ .policy-row{grid-template-columns:1fr auto;gap:12px;margin:0 16px;padding:19px 0}
+ .policy-row p{grid-column:1/-1;font-size:15px}
+ .policy-row .policy-value{grid-row:1;grid-column:2;min-width:86px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+ .policy-value .track{width:100%;height:4px}
+ .policy-name span{font-size:13px}
+ .policy-row .measure-label{display:none}
+ .policy-tools{display:grid;grid-template-columns:repeat(4,1fr);margin-inline:12px;gap:8px}
+ .policy-tools button{font-size:14px;line-height:1.4;padding-block:12px 9px}
+ #measure-note{margin:13px 16px 0;font-size:14px}
+ .policy-more>summary{font-size:16px}
+}
+@media(max-width:400px){.policy-tools button{font-size:12px}.policy-row .policy-name{gap:8px}.policy-row h4{font-size:17px}.policy-name svg{width:25px}.policy-row .policy-value{min-width:64px}.policy-row .policy-value strong{font-size:18px}}

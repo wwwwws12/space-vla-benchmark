@@ -102,6 +102,7 @@
    const link=$('[data-language]'),attr=new URL(link.href);
    if(k==='second')attr.searchParams.set('light',k);else attr.searchParams.delete('light');
    link.href=attr.href;
+   compare(k);
    if(user){
      const next=new URL(location.href);
      if(k==='second')next.searchParams.set('light',k);else next.searchParams.delete('light');
@@ -140,6 +141,44 @@
      });
    });
  });
+ let measure=0,illumination='baseline';
+ const options=all('[data-measure]');
+ function compare(light){
+   illumination=light;
+   press(options,b=>Number(b.dataset.measure)===measure);
+   const opt=options[measure];
+   $('#measure-note').textContent=opt.dataset.note;
+   all('.policy-row').forEach(row=>{
+     const label=row.dataset.values.split(' ')[(light==='second'?4:0)+measure];
+     const bar=$('.track i',row);
+     bar.style.width=(100*parseFloat(label)/(measure===3?30:100))+'%';
+     $('.measure-label',row).textContent=opt.textContent;
+     $('.policy-value strong',row).textContent=label;
+   });
+ }
+ options.forEach(button=>button.addEventListener('click',()=>{
+   measure=Number(button.dataset.measure);
+   compare(illumination);
+ }));
+ if('IntersectionObserver' in window){
+   const appear=new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)return;
+    all('.policy-row').forEach((row,i)=>{
+       animate($('.track i',row),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],i*80,650);
+       animate($('.policy-name svg',row),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],i*80);
+    });
+    appear.disconnect();
+   },{threshold:.12});appear.observe($('#policy-comparison'));
+ }
+ function followLink(){
+   const target=document.getElementById(location.hash.slice(1));
+   if(!target||!target.closest('details.policy-more'))return;
+   let node=target;
+   while(node){if(node.tagName==='DETAILS')node.open=true;node=node.parentElement}
+   requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ }
+ window.addEventListener('hashchange',followLink);followLink();
+
  selectLight(url.searchParams.get('light')==='second'?'second':'baseline',false);
  if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
