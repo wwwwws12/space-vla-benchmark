@@ -1,0 +1,59 @@
+{
+  "base_sha256": "6ee3e2429b1f99814dc5d27d81b71dc9cb8e1b9d19c6a6f492317b36476141ed",
+  "estimator": {
+    "c": {
+      "cabin": 0.5,
+      "mars": 0.6,
+      "moon": 0.6
+    },
+    "calibration_signal": "rendered_mask_visible_pixel_count",
+    "distance_grid_R": [
+      0.05,
+      12.0,
+      90
+    ],
+    "form": "straight_approach_map",
+    "min_pixels": 400,
+    "n0": {
+      "cabin": 0.3,
+      "mars": 0.3,
+      "moon": 0.3
+    },
+    "no_algorithmic_stop_frame": null,
+    "uses_bearing": false,
+    "window": {
+      "cabin": 4,
+      "mars": 6,
+      "moon": 10
+    }
+  },
+  "p2_sha256": "6fc292eaf97a3aa1c633a9e98243cb06457eae43a310209fe8ecf00139e70dce",
+  "prior": {
+    "cabin": {
+      "*": 5.850317869543954,
+      "Astrobee": 5.8321964642332125,
+      "Container": 5.953969086648982,
+      "Instrument": 5.789820218401317,
+      "Int-Ball": 5.4148297303487025,
+      "Tank": 5.95388180810688
+    },
+    "mars": {
+      "*": 7.946457272117908,
+      "Beacon": 7.838254011929047,
+      "Container": 8.056249962086726,
+      "Panel": 7.763020291180396,
+      "Rock": 7.471393613916732,
+      "Rover": 8.039942490091429,
+      "Tank": 7.931430123553541
+    },
+    "moon": {
+      "*": 7.755974864002779,
+      "Beacon": 7.45997247499855,
+      "Container": 8.2465346682534,
+      "Lander": 8.781079863627166,
+      "Panel": 7.380083233404024,
+      "Rock": 8.276977814466749,
+      "Rover": 6.5087999287808564
+    }
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "baseline": {
+    "rows": [
+      {
+        "method": "fusion",
+        "reference": false,
+        "correct": 1413,
+        "successes": 781,
+        "false_stops": 232,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 14.225,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B4_by_kind",
+        "reference": false,
+        "correct": 1350,
+        "successes": 744,
+        "false_stops": 258,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 13.563888888888888,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B4_single",
+        "reference": false,
+        "correct": 1309,
+        "successes": 726,
+        "false_stops": 281,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 13.333796296296295,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B5",
+        "reference": false,
+        "correct": 1069,
+        "successes": 444,
+        "false_stops": 239,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 15.870833333333334,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "da3metric",
+        "reference": false,
+        "correct": 835,
+        "successes": 468,
+        "false_stops": 497,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 7.256018518518519,
+          "qa": 0.0,
+          "depth": 5.973148148148148
+        }
+      },
+      {
+        "method": "B1",
+        "reference": false,
+        "correct": 759,
+        "successes": 138,
+        "false_stops": 243,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 18.908796296296295,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "depth_pro",
+        "reference": false,
+        "correct": 659,
+        "successes": 340,
+        "false_stops": 545,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 5.381481481481481,
+          "qa": 0.0,
+          "depth": 4.575925925925926
+        }
+      },
+      {
+        "method": "TRACE",
+        "reference": false,
+        "correct": 649,
+        "successes": 164,
+        "false_stops": 379,
+        "queries": {
+          "p0": 6.93287037037037,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B2",
+        "reference": false,
+        "correct": 648,
+        "successes": 121,
+        "false_stops": 337,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 21.29675925925926,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "delay_only",
+        "reference": false,
+        "correct": 615,
+        "successes": 338,
+        "false_stops": 587,
+        "queries": {
+          "p0": 4.500462962962963,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "first_yes",
+        "reference": false,
+        "correct": 341,
+        "successes": 132,
+        "false_stops": 655,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "ceiling_distance",
+        "reference": true,
+        "correct": 2160,
+        "successes": 1296,
+        "false_stops": 0,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "ceiling_after_first_yes",
+        "reference": true,
+        "correct": 2019,
+        "successes": 1155,
+        "false_stops": 0,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fusion_rendered_mask",
+        "reference": true,
+        "correct": 1830,
+        "successes": 966,
+        "false_stops": 0,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fusion_rendered_bbox",
+        "reference": true,
+        "correct": 1823,
+        "successes": 959,
+        "false_stops": 0,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "Baseline",
+        "reference": true,
+        "correct": 864,
+        "successes": 0,
+        "false_stops": 0,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "oracle_visibility",
+        "reference": true,
+        "correct": 711,
+        "successes": 201,
+        "false_stops": 354,
+        "queries": {
+          "p0": 6.438888888888889,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fixed_wait_g3_dev",
+        "reference": true,
+        "correct": 707,
+        "successes": 319,
+        "false_stops": 476,
+        "queries": {
+          "p0": 9.906944444444445,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      }
+    ],
+    "difference": 0.029166666666666667,
+    "interval": [
+      0.005092592592592593,
+      0.05277777777777778
+    ],
+    "groups": [
+      {
+        "n": 240,
+        "win": 21,
+        "loss": 16,
+        "fusion": 157,
+        "B4_by_kind": 152,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.029166666666666667,
+          0.07083333333333333
+        ],
+        "group": "cabin/lance"
+      },
+      {
+        "n": 240,
+        "win": 24,
+        "loss": 22,
+        "fusion": 151,
+        "B4_by_kind": 149,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.04583333333333333,
+          0.0625
+        ],
+        "group": "cabin/nova"
+      },
+      {
+        "n": 240,
+        "win": 23,
+        "loss": 25,
+        "fusion": 154,
+        "B4_by_kind": 156,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.06666666666666667,
+          0.05
+        ],
+        "group": "cabin/qwen"
+      },
+      {
+        "n": 240,
+        "win": 19,
+        "loss": 10,
+        "fusion": 195,
+        "B4_by_kind": 186,
+        "observed_holm_p": 0.8162756860256195,
+        "observed_delta_ci95": [
+          -0.004166666666666667,
+          0.07916666666666666
+        ],
+        "group": "mars/lance"
+      },
+      {
+        "n": 240,
+        "win": 20,
+        "loss": 9,
+        "fusion": 189,
+        "B4_by_kind": 178,
+        "observed_holm_p": 0.42999842017889023,
+        "observed_delta_ci95": [
+          0.004166666666666667,
+          0.09166666666666666
+        ],
+        "group": "mars/nova"
+      },
+      {
+        "n": 240,
+        "win": 17,
+        "loss": 9,
+        "fusion": 198,
+        "B4_by_kind": 190,
+        "observed_holm_p": 0.8162756860256195,
+        "observed_delta_ci95": [
+          -0.008333333333333333,
+          0.075
+        ],
+        "group": "mars/qwen"
+      },
+      {
+        "n": 240,
+        "win": 9,
+        "loss": 3,
+        "fusion": 121,
+        "B4_by_kind": 115,
+        "observed_holm_p": 0.8162756860256195,
+        "observed_delta_ci95": [
+          -0.004166666666666667,
+          0.05416666666666667
+        ],
+        "group": "moon/lance"
+      },
+      {
+        "n": 240,
+        "win": 18,
+        "loss": 3,
+        "fusion": 122,
+        "B4_by_kind": 107,
+        "observed_holm_p": 0.013406753540039062,
+        "observed_delta_ci95": [
+          0.029166666666666667,
+          0.1
+        ],
+        "group": "moon/nova"
+      },
+      {
+        "n": 240,
+        "win": 13,
+        "loss": 4,
+        "fusion": 126,
+        "B4_by_kind": 117,
+        "observed_holm_p": 0.392333984375,
+        "observed_delta_ci95": [
+          0.004166666666666667,
+          0.07083333333333333
+        ],
+        "group": "moon/qwen"
+      }
+    ]
+  },
+  "second": {
+    "rows": [
+      {
+        "method": "fusion",
+        "reference": false,
+        "correct": 1300,
+        "successes": 679,
+        "false_stops": 243,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 13.404166666666667,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B4_by_kind",
+        "reference": false,
+        "correct": 1265,
+        "successes": 663,
+        "false_stops": 262,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 12.740277777777777,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B4_single",
+        "reference": false,
+        "correct": 1203,
+        "successes": 638,
+        "false_stops": 299,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 12.49074074074074,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "B5",
+        "reference": false,
+        "correct": 1051,
+        "successes": 433,
+        "false_stops": 246,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 14.939814814814815,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "da3metric",
+        "reference": false,
+        "correct": 795,
+        "successes": 421,
+        "false_stops": 490,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 6.718055555555556,
+          "qa": 0.0,
+          "depth": 5.350462962962963
+        }
+      },
+      {
+        "method": "depth_pro",
+        "reference": false,
+        "correct": 639,
+        "successes": 291,
+        "false_stops": 516,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 5.312962962962963,
+          "qa": 0.0,
+          "depth": 4.5092592592592595
+        }
+      },
+      {
+        "method": "TRACE",
+        "reference": false,
+        "correct": 609,
+        "successes": 148,
+        "false_stops": 403,
+        "queries": {
+          "p0": 6.814814814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "delay_only",
+        "reference": false,
+        "correct": 603,
+        "successes": 327,
+        "false_stops": 588,
+        "queries": {
+          "p0": 4.475,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "first_yes",
+        "reference": false,
+        "correct": 358,
+        "successes": 139,
+        "false_stops": 645,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "ceiling_distance",
+        "reference": true,
+        "correct": 2160,
+        "successes": 1296,
+        "false_stops": 0,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "ceiling_after_first_yes",
+        "reference": true,
+        "correct": 2017,
+        "successes": 1153,
+        "false_stops": 0,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fusion_rendered_bbox",
+        "reference": true,
+        "correct": 1814,
+        "successes": 950,
+        "false_stops": 0,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fusion_rendered_mask",
+        "reference": true,
+        "correct": 1812,
+        "successes": 948,
+        "false_stops": 0,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "Baseline",
+        "reference": true,
+        "correct": 864,
+        "successes": 0,
+        "false_stops": 0,
+        "queries": {
+          "p0": 0.0,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "oracle_visibility",
+        "reference": true,
+        "correct": 696,
+        "successes": 189,
+        "false_stops": 357,
+        "queries": {
+          "p0": 6.344444444444444,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      },
+      {
+        "method": "fixed_wait_g3_dev",
+        "reference": true,
+        "correct": 658,
+        "successes": 270,
+        "false_stops": 476,
+        "queries": {
+          "p0": 10.102314814814815,
+          "p4": 0.0,
+          "qa": 0.0,
+          "depth": 0.0
+        }
+      }
+    ],
+    "difference": 0.016203703703703703,
+    "interval": [
+      -0.005092592592592593,
+      0.038425925925925926
+    ],
+    "groups": [
+      {
+        "n": 240,
+        "win": 17,
+        "loss": 17,
+        "fusion": 137,
+        "B4_by_kind": 137,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.04583333333333333,
+          0.04583333333333333
+        ],
+        "group": "cabin/lance"
+      },
+      {
+        "n": 240,
+        "win": 24,
+        "loss": 23,
+        "fusion": 116,
+        "B4_by_kind": 115,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.05,
+          0.0625
+        ],
+        "group": "cabin/nova"
+      },
+      {
+        "n": 240,
+        "win": 17,
+        "loss": 28,
+        "fusion": 133,
+        "B4_by_kind": 144,
+        "observed_holm_p": 0.9460951559196928,
+        "observed_delta_ci95": [
+          -0.1,
+          0.008333333333333333
+        ],
+        "group": "cabin/qwen"
+      },
+      {
+        "n": 240,
+        "win": 16,
+        "loss": 9,
+        "fusion": 187,
+        "B4_by_kind": 180,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.008333333333333333,
+          0.07083333333333333
+        ],
+        "group": "mars/lance"
+      },
+      {
+        "n": 240,
+        "win": 17,
+        "loss": 6,
+        "fusion": 190,
+        "B4_by_kind": 179,
+        "observed_holm_p": 0.27751731872558594,
+        "observed_delta_ci95": [
+          0.008333333333333333,
+          0.0875
+        ],
+        "group": "mars/nova"
+      },
+      {
+        "n": 240,
+        "win": 17,
+        "loss": 9,
+        "fusion": 191,
+        "B4_by_kind": 183,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.008333333333333333,
+          0.075
+        ],
+        "group": "mars/qwen"
+      },
+      {
+        "n": 240,
+        "win": 6,
+        "loss": 5,
+        "fusion": 106,
+        "B4_by_kind": 105,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.020833333333333332,
+          0.03333333333333333
+        ],
+        "group": "moon/lance"
+      },
+      {
+        "n": 240,
+        "win": 13,
+        "loss": 8,
+        "fusion": 112,
+        "B4_by_kind": 107,
+        "observed_holm_p": 1.0,
+        "observed_delta_ci95": [
+          -0.016666666666666666,
+          0.058333333333333334
+        ],
+        "group": "moon/nova"
+      },
+      {
+        "n": 240,
+        "win": 18,
+        "loss": 5,
+        "fusion": 128,
+        "B4_by_kind": 115,
+        "observed_holm_p": 0.09559822082519531,
+        "observed_delta_ci95": [
+          0.016666666666666666,
+          0.09583333333333334
+        ],
+        "group": "moon/qwen"
+      }
+    ]
+  }
+}

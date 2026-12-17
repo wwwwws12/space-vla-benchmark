@@ -20,3 +20,9 @@ site/dist/architecture/*.excalidraw -text
 
 # Preserve downloadable result CSV bytes and its published checksum.
 site/dist/downloads/primary-results.csv -text
+
+# Preserve published v1.1 file digests.
+v11/config/fusion.json -text
+v11/results/table2.csv -text
+site/dist/v11/table2.csv -text
+site/dist/v11/*.zip binary

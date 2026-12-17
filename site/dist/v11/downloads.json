@@ -1,0 +1,57 @@
+{
+  "version": "1.1",
+  "available": [
+    {
+      "name": "space-vla-v1.1-code.zip",
+      "bytes": 24531,
+      "sha256": "bc603b261f504d10b7a6634eb09bd67bf0a4ec705eee1137874700a0b73ae488"
+    },
+    {
+      "name": "guide.md",
+      "bytes": 3180,
+      "sha256": "a40e1f27f2548c1a4a9dc6f7a82061603e9fa78085dc52d27a30b24202bdb394"
+    },
+    {
+      "name": "guide.zh-CN.md",
+      "bytes": 2779,
+      "sha256": "207b19098b80f2f2a7108d069bb22ad15fce0ed197943f2d02fae2461aeb2f07"
+    },
+    {
+      "name": "scores.json",
+      "bytes": 15532,
+      "sha256": "cfa8bcc4eac81b55525cc4f4e80952a73f76399af60992f22eee67ec31b89d2c"
+    },
+    {
+      "name": "table2.csv",
+      "bytes": 11746,
+      "sha256": "8e8deb66d78d918f0c28f4e0aa17620316a039c2e6db9adbe8e1bb1d15b0808b"
+    },
+    {
+      "name": "coverage.csv",
+      "bytes": 173,
+      "sha256": "590337e97d00e8072d9b587fc6e61449ce891f7699ecec3d7416c2f48e28995f"
+    },
+    {
+      "name": "validate_v11_submission.py",
+      "bytes": 3283,
+      "sha256": "f9832fabdd1882e73a79560380abff1de18f93479a55a86e5ba600a8f254f686"
+    }
+  ],
+  "data_status": "pending_clearance",
+  "older_version": "1.0",
+  "older_release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0",
+  "frames": 54074,
+  "stereo_pairs": 38170,
+  "data": {
+    "dev": {
+      "routes": 180,
+      "frames": 10744
+    },
+    "test-hidden": {
+      "routes": 720,
+      "frames": 43330
+    },
+    "sensor_track": "separate",
+    "data_links": []
+  }
+}

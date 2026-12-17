@@ -10,5 +10,15 @@
   "paper_url": null,
   "doi": null,
   "publication_state": "PUBLIC_WEBSITE_AND_DATASET_RELEASED",
-  "repository_clone_url": "https://github.com/wwwwws12/space-vla-benchmark.git"
+  "repository_clone_url": "https://github.com/wwwwws12/space-vla-benchmark.git",
+  "dataset_version": "1.0",
+  "benchmark_version": "1.1",
+  "v11_dataset_public": false,
+  "v11_scope": [
+    "reference_code",
+    "aggregate_results",
+    "documentation",
+    "offline_submission_checker"
+  ],
+  "v11_website": "https://wwwwws12.github.io/space-vla-benchmark/#v11"
 }

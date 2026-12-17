@@ -1,0 +1,16 @@
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "sfb-eval"
+version = "0.1.0"
+description = "Offline evaluation of Space VLA Benchmark stopping predictions"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26"]
+
+[project.scripts]
+sfb-eval = "sfb_eval.cli:main"
+
+[tool.uv.build-backend]
+module-root = ""

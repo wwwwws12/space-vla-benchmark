@@ -1,0 +1,24 @@
+{
+  "project": "Space VLA Benchmark",
+  "version": "1.1",
+  "status": "public_code_and_aggregate_results",
+  "routes": 900,
+  "dev": 180,
+  "test_hidden": 720,
+  "frames": 54074,
+  "models": [
+    "Qwen2.5-VL-3B-Instruct",
+    "Lance_3B",
+    "Nova Lite 1.0"
+  ],
+  "reference_code_sha256": {
+    "sfb_eval/__init__.py": "f7114ed10e679256f8281c685c426f32e23283a4a4a017d4c07496a363c30109",
+    "sfb_eval/cli.py": "e8e5bc4c44ee33b8083f3b557f1f919ee160b97055fa4d7802fff5145673df4a",
+    "sfb_eval/metrics.py": "3be9fccacacf08c6523b55fd0804a36317d69c9ea8ac609f4fd3e966ab5d655e",
+    "sfb_eval/reference.py": "cbb928f5156d85843a5ef0d01f5a0fa8309bf5367c5f487cae28821f36a8e45a",
+    "sfb_eval/_trace.py": "30e4dcfde50657dd806e5b5ddbda824a155c909dc73676baaf3048fdcfa550ed",
+    "sfb_eval/_estimator.py": "75e5ecbfdeaee8a1e7147826bfb5ae8e5a91e96f20951dfb6cf4ac70c58458fc",
+    "sfb_eval/_labels.py": "65f0e0bb97c84817474371de7ad2f5736ee45332ba597b1cbb462e4809bcecba"
+  },
+  "data_status": "pending_clearance"
+}

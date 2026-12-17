@@ -1,0 +1,4 @@
+world,dev_routes,test_routes,dev_frames,test_frames,depth,stereo_pairs
+mars,60,240,3742,14830,18572,18572
+moon,60,240,3890,15708,19598,19598
+cabin,60,240,3112,12792,15904,0

@@ -1,0 +1,23 @@
+{
+  "route_id": "example",
+  "lighting": "baseline",
+  "world": "mars",
+  "kind": "Rock",
+  "radius_m": 20,
+  "model": "example",
+  "first_yes": 1,
+  "box_areas": [
+    0,
+    4096,
+    16384,
+    25600,
+    40000
+  ],
+  "odometry_m": [
+    0,
+    6,
+    12,
+    18,
+    24
+  ]
+}
