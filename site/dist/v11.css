@@ -412,12 +412,58 @@
  #approach-table .atlas-table tr>:first-child{width:33%;padding-left:9px}
 }
 @media(prefers-reduced-motion:reduce){.e-gap i{animation:none}}
+/* Shared catalog and task navigation */
+#dataset-downloads .dl-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#dataset-downloads .dl-heading h2{margin:0;padding:0 0 .6rem}
+.dl-nav{display:flex;gap:clamp(20px,3vw,44px);align-self:stretch}
+#dataset-downloads .dl-nav a{display:flex;align-items:center;position:relative;font:550 17px/1.4 var(--sans);padding:.8rem 0 1rem;color:var(--muted);white-space:nowrap}
+#dataset-downloads .dl-nav a[aria-current],#dataset-downloads .dl-nav a:hover{color:#953f25}
+.dl-nav a[aria-current]:after{content:"";height:3px;background:#a34829;position:absolute;bottom:-1px;left:0;right:0}
+#dataset-downloads .dl-pane{scroll-margin-top:166px;min-width:0;padding-top:32px}
+#dataset-downloads .dl-pane[hidden]{display:none}
+#dataset-downloads .atlas-copy{margin:0}
+#dataset-downloads .dl-pane h3{margin:0 0 12px;font:600 24px/1.4 var(--sans);color:var(--ink)}
+#dataset-downloads .dataset-downloads{margin:22px 0 0}
+#dataset-downloads #v11-downloads{margin:0 0 30px;scroll-margin-top:155px}
+#dataset-downloads #v11-downloads h3{margin:0}
+#dataset-downloads .download-status{margin:14px 0 18px;font-size:14px}
+#dataset-downloads .download-catalog{scroll-margin-top:108px}
+#dataset-downloads .dl-release{display:inline-block;font:500 14px/1.6 var(--sans);margin:1rem 0;color:var(--blue)}
+#dataset-downloads .dl-release:hover{text-decoration:underline}
+#dataset-downloads .download-detail-row[hidden]{display:none}
+#dataset-downloads .download-toggle{cursor:pointer}
+#dataset-downloads .download-guide pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#dataset-downloads .download-parts li{min-width:0}
+#dataset-downloads .download-part-size{line-height:1.5}
+#dataset-downloads a:focus-visible,#dataset-downloads button:focus-visible{outline:2px solid #ab4b2a;outline-offset:3px}
+@media (max-width:980px){#dataset-downloads .download-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ #dataset-downloads .dl-heading{display:block}
+ #dataset-downloads .dl-nav{gap:0;justify-content:space-between}
+ #dataset-downloads .dl-nav a{font-size:clamp(13px,3.9vw,16px)}
+ #dataset-downloads .dl-pane{padding-top:22px;scroll-margin-top:190px}
+ #dataset-downloads .dl-pane h3{font-size:21px}
+ #dataset-downloads .download-stats{gap:.2rem .65rem}
+ #dataset-downloads .download-metadata{gap:7px}
+ #dataset-downloads .download-resource{padding:10px 11px;font-size:13px}
+ #dataset-downloads .download-status{align-items:baseline}
+ #dataset-downloads .download-table{display:block;min-width:0}
+ #dataset-downloads .download-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #dataset-downloads .download-table tbody{display:block}
+ #dataset-downloads .download-table tbody+tbody{border-top:1px solid var(--line)}
+ #dataset-downloads .download-row{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px 6px;padding:16px}
+ #dataset-downloads .download-row>*{border:none;padding:0;min-width:0;text-align:left}
+ #dataset-downloads .download-row .download-world{grid-area:1/1/2/3}
+ #dataset-downloads .download-row .download-light{grid-area:2/1/3/4;display:flex;align-items:baseline;column-gap:8px;flex-wrap:wrap}
+ #dataset-downloads .download-row .download-action{grid-area:1/3/2/4;justify-self:end;width:auto}
+ #dataset-downloads .download-row .download-number{font-size:13px}
+ #dataset-downloads .download-row .download-number:before{content:attr(data-label);display:block;color:var(--muted);font:12px/1.6 var(--sans)}
+ #dataset-downloads .download-table .download-detail-row:not([hidden]),#dataset-downloads .download-table .download-detail-row td{display:block;width:100%}
+ #dataset-downloads .download-parts{grid-template-columns:1fr}
+ #dataset-downloads .download-detail{padding:12px}
+ #dataset-downloads .download-detail-heading{gap:4px}
+ #dataset-downloads .download-checksums code{white-space:normal}
+ #dataset-downloads .download-file-link{min-height:40px}
+ #dataset-downloads .download-toggle{min-height:44px}
+}
 
-#mars-images>p{margin:0;padding:1.15rem 1.7rem;font-size:1rem;line-height:1.8}
-.batch-grid>div{border-top:1px solid #d4dfe4;display:grid;grid-template-columns:1.22fr 1fr 1fr;align-items:center;gap:1rem;padding:1rem 1.7rem}
-.batch-grid a{color:#234962;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9aafb9}
-.batch-grid a:hover,.batch-grid a:focus-visible{color:#994628;text-decoration-color:currentColor}
-.batch-grid small{display:block;margin-top:.28rem;color:#4b6274;font-weight:400;font-variant-numeric:tabular-nums}
-#mars-images code{overflow-wrap:anywhere}
-#mixed-download .inline-resources{display:flex;gap:1.25rem;flex-wrap:wrap}
-@media(max-width:700px){.batch-grid>div{grid-template-columns:1fr 1fr;padding:1rem;gap:.85rem;font-size:.94rem}.batch-grid>div>div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}#mars-images>p{padding:1rem}.batch-grid a{padding:.4rem 0}}
