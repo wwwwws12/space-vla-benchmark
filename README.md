@@ -1,24 +1,74 @@
 # Space VLA Benchmark
 
-**When should an agent stop, and when should it keep moving?** A target may be visible without coming within reach. Version 1.1 adds near passes, absent targets, distractors and late reveals to fixed trajectories on Mars, the Moon and inside a spacecraft.
+**The target is visible. Is it time to stop?** Three visual judges follow the same fixed camera paths in nine simulated scenes on Mars, on the Moon and inside a spacecraft. Approach routes test timing. Mixed routes also test whether the agent keeps moving when the target is absent or out of reach.
 
-[中文](README.zh-CN.md) · [Research site](https://wwwwws12.github.io/space-vla-benchmark/) · [Install and use](v11/guide.md) · [Results](v11/results/table2.csv) · [Cite](v11/CITATION.md) · [Rights](v11/RIGHTS.md)
+[中文](README.zh-CN.md) · [Website](https://wwwwws12.github.io/space-vla-benchmark/) · [Pipeline](https://wwwwws12.github.io/space-vla-benchmark/#architecture) · [Routes](https://wwwwws12.github.io/space-vla-benchmark/#dataset) · [Results](https://wwwwws12.github.io/space-vla-benchmark/#results) · [Leaderboard](https://wwwwws12.github.io/space-vla-benchmark/#leaderboard) · [Cite](v11/CITATION.md) · [Rights](v11/RIGHTS.md)
 
-|Version|Routes|Frames over two lights|Main evaluation|
-|---|---:|---:|---|
-|[v1.0](README.v1.0.md)|900|65,600|All routes require stopping. Compare TRACE and delay-only by success rate.|
-|[v1.1](v11/guide.md)|900 new|54,074|Both positive and negative routes. Compare fusion with category-specific B4 by decision accuracy.|
+## Two tasks, 1,800 routes
 
-Each version has 180 development and 720 test routes. Version 1.1 reuses each test route across lighting conditions. Under baseline lighting fusion made 1,413 correct decisions in 2,160 route–judge pairs. B4 made 1,350. The gain was 2.92 percentage points (95% route-cluster interval 0.51 to 5.28). Under the second light the gain was 1.62 points (−0.51 to 3.84). Only Moon × Nova passed Holm correction in the first set of nine comparisons. None passed in the second.
+|Task|Dev / test|Baseline / second-light frames|Total frames|Criterion|
+|---|---:|---:|---:|---|
+|[Approach](README.v1.0.md)|180 / 720|32,800 / 32,800|65,600|Every route requires a stop. Report success.|
+|[Mixed](v11/guide.md)|180 / 720|27,037 / 27,037|54,074|Stop in range or correctly continue. Report accuracy.|
 
-## Try the package
+Both lights contribute 119,674 frames in total. Each route counts once. Each task has 720 test routes × 3 judges = 2,160 decisions per light. The mixed test has 432 routes requiring a stop and 288 requiring no stop. Success and false-stop rates use 1,296 and 864 decisions, respectively.
 
-Python 3.12 and NumPy are sufficient. The first command verifies aggregate results using only the standard library. The final command runs a synthetic example.
+## Models and policies
+
+Qwen2.5-VL-3B, Lance 3B and Nova Lite answer visibility questions (P0) independently. TRACE requires repeated confirmation. Fixed delay counts steps after the first Yes. Spatial policies use Qwen boxes (P4) starting at each judge’s own first Yes. Fusion estimates distance from size priors, changes in box size and cumulative travel. It stops below an estimated 12 m outdoors or 1 m in the cabin. Scoring requires true distance strictly below 20 m or 2 m, respectively.
+
+B1 asks whether the target is within the radius (P1). B2 uses the model’s estimate in metres (P3). Both were evaluated only under baseline light. P2 is supplementary. Both monocular depth methods predict depth from RGB. Primary evaluation excludes simulation depth and right views.
+
+## Reading the results
+
+On approach test routes under baseline light, First Yes, TRACE, fixed delay, the category-specific box threshold and fusion achieved 224, 733, 988, 1,518 and 1,694 successes. Under the second light TRACE and fixed delay achieved 654 and 958.
+
+The approach development split determined the primary comparison. Fusion achieved 436/540 and the leading external baseline, the category-specific box threshold, achieved 422/540. The following results use fixed parameters on independent mixed test routes.
+
+|Light|Policy|Correct / 2,160|Success / 1,296|False stops / 864|Mean logical queries|
+|---|---|---:|---:|---:|---:|
+|Baseline|Fusion|1,413 (65.42%)|781|232|24.13|
+|Baseline|Category-specific threshold|1,350 (62.50%)|744|258|23.47|
+|Second|Fusion|1,300 (60.19%)|679|243|23.51|
+|Second|Category-specific threshold|1,265 (58.56%)|663|262|22.84|
+
+Accuracy gaps were +2.92 and +1.62 percentage points. The 95% intervals were [0.51, 5.28] and [−0.51, 3.84] from 10,000 route resamples keeping each route’s three judges together. Only Moon × Nova under baseline light passed two-sided exact McNemar tests with Holm correction across nine world–judge groups per light. Family results are descriptive. On varied approaches under the second light, fusion had 12 fewer correct decisions.
+
+**Scope.** More consistent Qwen 7B answers came with 220/720 TRACE successes versus 225/720 for 3B on approach routes. OpenFly covered one seen scene. Five of 13 pairs had action decoding failures. In eight complete pairs, native achieved three successes and fusion one. Both reached the goal region five times. Unseen-scene gains remain unverified.
+
+<a id="data-index"></a>
+
+## Content and data index
+
+|Website section|Repository paths|
+|---|---|
+|[Approach splits and primary results](https://wwwwws12.github.io/space-vla-benchmark/#approach-results)|[results/route_splits.json](results/route_splits.json)<br>[results/summary.json](results/summary.json)<br>[results/rollouts.jsonl.gz](results/rollouts.jsonl.gz)|
+|[Video frames and distances](https://wwwwws12.github.io/space-vla-benchmark/#approach)|[site/dist/video-context.json](site/dist/video-context.json)<br>[results/videos.json](results/videos.json)|
+|[Policies, thresholds and guide](https://wwwwws12.github.io/space-vla-benchmark/#distance)|[v11/predict.py](v11/predict.py)<br>[v11/config/fusion.json](v11/config/fusion.json)<br>[v11/config/b4.json](v11/config/b4.json)<br>[v11/guide.md](v11/guide.md)|
+|[Both tasks and paired results](https://wwwwws12.github.io/space-vla-benchmark/#v11-results)|[v11/results/table2.csv](v11/results/table2.csv)<br>[v11/results/paired.json](v11/results/paired.json)|
+|[Results by family](https://wwwwws12.github.io/space-vla-benchmark/#families)|[site/dist/downloads/route-families.csv](site/dist/downloads/route-families.csv)|
+|[Localization, selection, larger judge and transfer](https://wwwwws12.github.io/space-vla-benchmark/#limitations)|[site/dist/downloads/validation.csv](site/dist/downloads/validation.csv)|
+|[Depth and stereo counts](https://wwwwws12.github.io/space-vla-benchmark/#dataset)|[site/dist/v11/coverage.csv](site/dist/v11/coverage.csv)|
+|[Submission format](https://wwwwws12.github.io/space-vla-benchmark/#submit)|[v11/validate_v11_submission.py](v11/validate_v11_submission.py)|
+|[Downloads and integrity](https://wwwwws12.github.io/space-vla-benchmark/#dataset-downloads)|[site/dist/downloads/dataset-downloads.json](site/dist/downloads/dataset-downloads.json)<br>[site/dist/v11/downloads.json](site/dist/v11/downloads.json)<br>[SHA256SUMS](SHA256SUMS)|
+
+The 22 rows of Table 2 include diagnostics, historical results and unevaluated items. The ranking covers 11 deployable policies under baseline light and nine under the second light. Blanks mean unavailable. In validation.csv, queries are totals and median_iou is a median. Other values are counts.
+
+## Local verification
+
+Run at the full repository root with Python 3.12. The first two commands check public aggregates. The third reads saved approach replays. Intervals can be checked against published values only.
 
 ~~~shell
+python -B scripts/verify_results.py
 python -B v11/check_results.py
-python -m pip install "numpy>=1.26"
-python -B v11/predict.py
+python -B analysis/summarize_results.py
 ~~~
 
-From the standalone code ZIP, run these commands without the v11/ prefix. [v1.0 data](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) remains available. v1.1 images, sensor volumes and recorded responses await distribution clearance. The code package contains no hidden labels. The submission checker works offline. Online submissions are closed.
+Install NumPy for the synthetic example. Omit v11/ in the standalone code ZIP.
+
+~~~shell
+python -m pip install "numpy>=1.26"
+python -B v11/predict.py v11/examples/route.json
+~~~
+
+[Approach data v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) are available. Mixed v1.1 reference code and aggregates are public. Images, 54,074 depth maps, 38,170 outdoor stereo pairs and individual answers remain unreleased. Cabin images are monocular. Submission checks require a separately supplied anonymous index. Hidden labels are private and online scoring is closed.

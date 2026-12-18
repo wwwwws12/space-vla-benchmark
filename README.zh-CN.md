@@ -1,24 +1,74 @@
 # Space VLA Benchmark
 
-**什么时候应该停下，什么时候应该继续前进？** 即使已经看见目标，路线也可能始终离它很远。v1.1 在火星、月球和太空舱的固定轨迹上加入擦肩而过、目标缺席、干扰物和遮挡后出现等情形。
+**已经看见目标，什么时候才该停车？** 在火星、月球和太空舱的九个仿真场景中，三位视觉裁判沿相同的预设路线评估停车决策。穿越任务只考察停车时机，混合任务还考察能否在目标不可达或缺席时一直不停。
 
-[English](README.md) · [项目网站](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html) · [安装和教程](v11/guide.zh-CN.md) · [结果](v11/results/table2.csv) · [引用](v11/CITATION.md) · [权利说明](v11/RIGHTS.md)
+[English](README.md) · [项目网站](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html) · [动态架构](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#architecture) · [路线回放](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset) · [实验结果](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#results) · [排行榜](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#leaderboard) · [引用](v11/CITATION.md) · [权利说明](v11/RIGHTS.md)
 
-|版本|路线|两档光照总帧数|主要评测|
-|---|---:|---:|---|
-|[v1.0](README.v1.0.zh-CN.md)|900|65,600|全部应停，按成功率比较 TRACE 和仅等待规则。|
-|[v1.1](v11/guide.zh-CN.md)|新增 900|54,074|包含应停和不应停路线，按判断正确率比较融合算法和 B4 分类别阈值。|
+## 两项任务，共 1,800 条路线
 
-每版开发集 180 条、测试集 720 条。v1.1 两档光照使用相同测试路线。基准光照下，2,160 个路线与裁判配对中，融合算法答对 1,413 个，B4 答对 1,350 个，差 2.92 个百分点（按路线聚类的 95% 区间 0.51 至 5.28）。第二档差 1.62 个百分点（−0.51 至 3.84）。每档九组分别做 Holm 校正，基准档仅月球 × Nova 通过，第二档无组通过。
+|任务|开发 / 测试|基准 / 第二光照帧数|两档总帧数|判断标准|
+|---|---:|---:|---:|---|
+|[穿越](README.v1.0.zh-CN.md)|180 / 720|32,800 / 32,800|65,600|全部应停，看停车成功率|
+|[混合](v11/guide.zh-CN.md)|180 / 720|27,037 / 27,037|54,074|应停时在区内停，不应停时全程不停，看判断正确率|
 
-## 快速验证
+两档光照合计 119,674 帧，路线按 ID 只算一次。每项测试每档有 720 条路线 × 3 位裁判，共 2,160 个配对判断。混合测试中，432 条应停，288 条不应停，成功率和误停率分别以 1,296 和 864 为分母。
 
-使用 Python 3.12 和 NumPy。第一行仅用标准库核对汇总数据，最后一行运行合成示例。
+## 模型和停车规则
+
+Qwen2.5-VL-3B、Lance 3B、Nova Lite 各自判断可见性（P0）。TRACE 要求连续确认，固定等待从首次肯定开始计步。空间估计方法从各自首次 Yes 当帧开始共用 Qwen 定位框（P4）。融合估距用目标尺寸先验、框大小变化和累计行程计算距离，估距低于室外 12 米或舱内 1 米时停车。评分使用仿真真距，要求严格小于室外 20 米或舱内 2 米。
+
+B1 询问是否在半径内（P1），B2 直接使用模型报告的米数（P3）。两者只评测基准光照。P2 是补充问法。两种单目深度方法从 RGB 预测深度。主评测不读取仿真深度或右目图。
+
+## 结果怎样解读
+
+穿越测试基准光照下，首次可见即停、TRACE、固定等待、分类别目标框阈值和融合估距分别成功 224、733、988、1,518、1,694 次。第二光照的 TRACE 和固定等待分别为 654 和 958 次。
+
+混合任务的主比较在穿越开发集上确定。融合估距判对 436/540，外部基线中最好的分类别目标框阈值判对 422/540。参数冻结后，独立的混合测试结果如下。
+
+|光照|方法|判对 / 2,160|成功 / 1,296|误停 / 864|平均逻辑查询数|
+|---|---|---:|---:|---:|---:|
+|基准|融合估距|1,413 (65.42%)|781|232|24.13|
+|基准|分类别目标框阈值|1,350 (62.50%)|744|258|23.47|
+|第二|融合估距|1,300 (60.19%)|679|243|23.51|
+|第二|分类别目标框阈值|1,265 (58.56%)|663|262|22.84|
+
+两档正确率差分别为 +2.92 和 +1.62 个百分点，按路线重采样 10,000 次的 95% 区间为 [0.51, 5.28] 和 [−0.51, 3.84]。每次保留同一路线的三位裁判。每档九个世界与裁判组合分别做双侧精确 McNemar 检验并用 Holm 校正，仅基准光照下月球 × Nova 通过。路线族分解用于描述。第二光照的多样穿越路线少判对 12 个。
+
+**范围限制**。Qwen 7B 的连续回答一致性有所提高，穿越测试 TRACE 成功数为 220/720，3B 为 225/720。OpenFly 仅一个已见场景，13 对中 5 对动作解码失败。完整 8 对中原生成功 3 次、融合 1 次，均有 5 次进入成功区。未验证未见场景收益。
+
+<a id="data-index"></a>
+
+## 展示内容与数据位置
+
+|官网内容|仓库相对路径|
+|---|---|
+|[穿越任务 · 路线划分与主结果](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#approach-results)|[results/route_splits.json](results/route_splits.json)<br>[results/summary.json](results/summary.json)<br>[results/rollouts.jsonl.gz](results/rollouts.jsonl.gz)|
+|[场景视频与逐帧距离](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#approach)|[site/dist/video-context.json](site/dist/video-context.json)<br>[results/videos.json](results/videos.json)|
+|[算法、阈值与教程](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#distance)|[v11/predict.py](v11/predict.py)<br>[v11/config/fusion.json](v11/config/fusion.json)<br>[v11/config/b4.json](v11/config/b4.json)<br>[v11/guide.zh-CN.md](v11/guide.zh-CN.md)|
+|[两项任务与主比较](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#v11-results)|[v11/results/table2.csv](v11/results/table2.csv)<br>[v11/results/paired.json](v11/results/paired.json)|
+|[路线族分解](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#families)|[site/dist/downloads/route-families.csv](site/dist/downloads/route-families.csv)|
+|[定位检查、基线选择、较大模型与迁移](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#limitations)|[site/dist/downloads/validation.csv](site/dist/downloads/validation.csv)|
+|[深度和双目数量](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset)|[site/dist/v11/coverage.csv](site/dist/v11/coverage.csv)|
+|[提交格式](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#submit)|[v11/validate_v11_submission.py](v11/validate_v11_submission.py)|
+|[下载和校验](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset-downloads)|[site/dist/downloads/dataset-downloads.json](site/dist/downloads/dataset-downloads.json)<br>[site/dist/v11/downloads.json](site/dist/v11/downloads.json)<br>[SHA256SUMS](SHA256SUMS)|
+
+表 2 的 22 行含对照、历史记录和未评测项。榜单只列模型可用方法，基准光照 11 种，第二光照 9 种。空值不代表零。validation.csv 中 queries 为总次数，median_iou 为中位数，其余为计数。
+
+## 本地复核
+
+在完整仓库根目录运行以下命令，使用 Python 3.12 标准库。前两条校验公开汇总，第三条读取穿越任务已保存的回放。区间复核限于核对公开数值。
 
 ~~~shell
+python -B scripts/verify_results.py
 python -B v11/check_results.py
-python -m pip install "numpy>=1.26"
-python -B v11/predict.py
+python -B analysis/summarize_results.py
 ~~~
 
-从独立代码 ZIP 解压后运行时去掉 v11/ 前缀。[v1.0 数据下载](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) 保持不变。v1.1 图像、传感器分卷与模型回答待分发许可确认。代码包不含隐藏真值。可以离线检查提交格式，暂未开放在线提交。
+安装 NumPy 后可运行合成输入示例。独立代码包内省略 v11/ 前缀。
+
+~~~shell
+python -m pip install "numpy>=1.26"
+python -B v11/predict.py v11/examples/route.json
+~~~
+
+[穿越数据 v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) 已开放。混合任务 v1.1 已开放参考代码和汇总，图像、54,074 张深度图、38,170 对室外双目及逐题回答未公开。舱内为单目。提交检查需另行取得匿名测试索引。隐藏真值不公开，在线评分尚未开放。
