@@ -4,6 +4,8 @@
 
 [中文](README.zh-CN.md) · [Website](https://wwwwws12.github.io/space-vla-benchmark/) · [Pipeline](https://wwwwws12.github.io/space-vla-benchmark/#architecture) · [Routes](https://wwwwws12.github.io/space-vla-benchmark/#dataset) · [Results](https://wwwwws12.github.io/space-vla-benchmark/#results) · [Leaderboard](https://wwwwws12.github.io/space-vla-benchmark/#leaderboard) · [Cite](v11/CITATION.md) · [Rights](v11/RIGHTS.md)
 
+[Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [Mars A images and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Tutorial](v11/guide.md)
+
 ## Two tasks, 1,800 routes
 
 |Task|Dev / test|Baseline / second-light frames|Total frames|Criterion|
@@ -71,4 +73,12 @@ python -m pip install "numpy>=1.26"
 python -B v11/predict.py v11/examples/route.json
 ~~~
 
-[Approach data v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) are available. Mixed v1.1 reference code and aggregates are public. Images, 54,074 depth maps, 38,170 outdoor stereo pairs and individual answers remain unreleased. Cabin images are monocular. Submission checks require a separately supplied anonymous index. Hidden labels are private and online scoring is closed.
+## Data downloads
+
+[Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [Mars A images and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Tutorial](v11/guide.md)
+
+The catalog spans nine scenes and two lighting conditions. It contains 10,744 input records with simulation labels for 180 development routes and 43,330 anonymous input records for 720 test routes.
+
+Images cover 20 Mars A development routes only. Each light has 669 frames. Choose one row and download both lights for 1,338 frames. The three encodings cover the same observations. Images for the other development scenes, all test images, depth, stereo and model responses remain unreleased. Test labels are private.
+
+Online scoring is closed. The original [approach data v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) remain available.

@@ -4,6 +4,8 @@
 
 [English](README.md) · [项目网站](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html) · [动态架构](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#architecture) · [路线回放](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset) · [实验结果](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#results) · [排行榜](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#leaderboard) · [引用](v11/CITATION.md) · [权利说明](v11/RIGHTS.md)
 
+[帧索引和开发标注](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [火星 A 图像与校验和](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [使用教程](v11/guide.zh-CN.md)
+
 ## 两项任务，共 1,800 条路线
 
 |任务|开发 / 测试|基准 / 第二光照帧数|两档总帧数|判断标准|
@@ -71,4 +73,12 @@ python -m pip install "numpy>=1.26"
 python -B v11/predict.py v11/examples/route.json
 ~~~
 
-[穿越数据 v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) 已开放。混合任务 v1.1 已开放参考代码和汇总，图像、54,074 张深度图、38,170 对室外双目及逐题回答未公开。舱内为单目。提交检查需另行取得匿名测试索引。隐藏真值不公开，在线评分尚未开放。
+## 数据下载
+
+[帧索引和开发标注](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [火星 A 图像与校验和](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [使用教程](v11/guide.zh-CN.md)
+
+九个场景的帧索引覆盖两档光照。目录包提供 180 条开发路线的 10,744 帧输入记录及仿真标注，以及 720 条测试路线的 43,330 帧匿名输入记录。
+
+图像仅覆盖火星 A 的 20 条开发路线，每档光照 669 帧。按用途选一行，下载两档光照，即可获得 1,338 个帧位置。三个版本的图像内容对应相同帧。 其余开发场景和全部测试图像、深度、双目及逐帧模型回答未发布。测试标签保密。
+
+线上评分尚未开放。原版[穿越数据 v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) 仍可下载。

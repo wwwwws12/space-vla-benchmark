@@ -412,3 +412,12 @@
  #approach-table .atlas-table tr>:first-child{width:33%;padding-left:9px}
 }
 @media(prefers-reduced-motion:reduce){.e-gap i{animation:none}}
+
+#mars-images>p{margin:0;padding:1.15rem 1.7rem;font-size:1rem;line-height:1.8}
+.batch-grid>div{border-top:1px solid #d4dfe4;display:grid;grid-template-columns:1.22fr 1fr 1fr;align-items:center;gap:1rem;padding:1rem 1.7rem}
+.batch-grid a{color:#234962;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9aafb9}
+.batch-grid a:hover,.batch-grid a:focus-visible{color:#994628;text-decoration-color:currentColor}
+.batch-grid small{display:block;margin-top:.28rem;color:#4b6274;font-weight:400;font-variant-numeric:tabular-nums}
+#mars-images code{overflow-wrap:anywhere}
+#mixed-download .inline-resources{display:flex;gap:1.25rem;flex-wrap:wrap}
+@media(max-width:700px){.batch-grid>div{grid-template-columns:1fr 1fr;padding:1rem;gap:.85rem;font-size:.94rem}.batch-grid>div>div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}#mars-images>p{padding:1rem}.batch-grid a{padding:.4rem 0}}

@@ -1,8 +1,12 @@
 # Space VLA Benchmark v1.1 · Publication scope / 发布范围
 
-The v1.1 website and repository provide [reference code](v11/guide.md), [aggregate results](v11/results/table2.csv), a [leaderboard](https://wwwwws12.github.io/space-vla-benchmark/v11/) and an offline submission checker. The new images, depth and stereo data, and per-frame model outputs await distribution clearance. Hidden labels remain private. Online submissions are closed. [Rights and attribution](v11/RIGHTS.md)
+[Starter release](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Guide](v11/guide.md) · [Results](v11/results/table2.csv)
 
-v1.1 公开[参考代码与使用说明](v11/guide.zh-CN.md)、[汇总结果](v11/results/table2.csv)、[排行榜](https://wwwwws12.github.io/space-vla-benchmark/v11/index.zh-CN.html)和离线提交校验工具。新版图像、深度与双目、逐帧模型输出待分发许可确认，隐藏测试标签留在维护端。线上提交尚未开放。
+The catalog spans nine scenes and two lighting conditions. It contains 10,744 input records with simulation labels for 180 development routes and 43,330 anonymous input records for 720 test routes. Images cover 20 Mars A development routes only. Each light has 669 frames. Choose one row and download both lights for 1,338 frames. The three encodings cover the same observations. Images for the other development scenes, all test images, depth, stereo and model responses remain unreleased. Test labels are private.
+
+[首批数据](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [教程](v11/guide.zh-CN.md) · [权利说明](v11/RIGHTS.md)
+
+九个场景的帧索引覆盖两档光照。目录包提供 180 条开发路线的 10,744 帧输入记录及仿真标注，以及 720 条测试路线的 43,330 帧匿名输入记录。 图像仅覆盖火星 A 的 20 条开发路线，每档光照 669 帧。按用途选一行，下载两档光照，即可获得 1,338 个帧位置。三个版本的图像内容对应相同帧。 其余开发场景和全部测试图像、深度、双目及逐帧模型回答未发布。测试标签保密。
 
 ## v1.0 archive / 原版资料
 
