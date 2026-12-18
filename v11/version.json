@@ -1,7 +1,7 @@
 {
   "project": "Space VLA Benchmark",
   "version": "1.1",
-  "status": "public_code_results_and_starter_data",
+  "status": "public_code_results_rgb",
   "routes": 900,
   "dev": 180,
   "test_hidden": 720,
@@ -20,8 +20,9 @@
     "sfb_eval/_estimator.py": "75e5ecbfdeaee8a1e7147826bfb5ae8e5a91e96f20951dfb6cf4ac70c58458fc",
     "sfb_eval/_labels.py": "65f0e0bb97c84817474371de7ad2f5736ee45332ba597b1cbb462e4809bcecba"
   },
-  "data_status": "partial",
-  "data_release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter",
-  "public_dev_images": 1338,
-  "public_test_images": 0
+  "data_status": "rgb_and_dev_labels",
+  "data_release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb",
+  "public_dev_images": 10744,
+  "public_test_images": 43330,
+  "starter": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter"
 }

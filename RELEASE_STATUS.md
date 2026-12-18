@@ -1,12 +1,12 @@
 # Space VLA Benchmark v1.1 · Publication scope / 发布范围
 
-[Starter release](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Guide](v11/guide.md) · [Results](v11/results/table2.csv)
+[Mixed-task RGB](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb) · [Guide](v11/guide.md) · [Results](v11/results/table2.csv)
 
-The catalog spans nine scenes and two lighting conditions. It contains 10,744 input records with simulation labels for 180 development routes and 43,330 anonymous input records for 720 test routes. Images cover 20 Mars A development routes only. Each light has 669 frames. Choose one row and download both lights for 1,338 frames. The three encodings cover the same observations. Images for the other development scenes, all test images, depth, stereo and model responses remain unreleased. Test labels are private.
+The catalog spans nine scenes and two lighting conditions. It contains 10,744 input records with simulation labels for 180 development routes and 43,330 anonymous input records for 720 test routes. All 54,074 frames are available. Choose the original model inputs (1920 × 1080 Q85 JPEG, 12 ZIPs, 5.43 GB) or the smaller copies (960 × 540 Lite, 4 ZIPs, 1.80 GB). For Q85, each world and light has a development ZIP and an anonymous test ZIP. The [Mars A sample](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) also includes original PNGs for 20 development routes. Test labels remain private. Depth, stereo and model responses are excluded.
 
-[首批数据](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [教程](v11/guide.zh-CN.md) · [权利说明](v11/RIGHTS.md)
+[混合任务 RGB](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb) · [教程](v11/guide.zh-CN.md) · [权利说明](v11/RIGHTS.md)
 
-九个场景的帧索引覆盖两档光照。目录包提供 180 条开发路线的 10,744 帧输入记录及仿真标注，以及 720 条测试路线的 43,330 帧匿名输入记录。 图像仅覆盖火星 A 的 20 条开发路线，每档光照 669 帧。按用途选一行，下载两档光照，即可获得 1,338 个帧位置。三个版本的图像内容对应相同帧。 其余开发场景和全部测试图像、深度、双目及逐帧模型回答未发布。测试标签保密。
+九个场景的帧索引覆盖两档光照。目录包提供 180 条开发路线的 10,744 帧输入记录及仿真标注，以及 720 条测试路线的 43,330 帧匿名输入记录。 全部 54,074 帧均可下载。任选 1920 × 1080 Q85 模型输入（12 卷，5.43 GB）或 960 × 540 Lite 小图（4 卷，1.80 GB）。Q85 每个世界、每档光照均分开发和匿名测试两卷。[火星 A 样本](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter)另含 20 条开发路线的原始 PNG。测试标签保密，深度、双目和模型回答未随包发布。
 
 ## v1.0 archive / 原版资料
 

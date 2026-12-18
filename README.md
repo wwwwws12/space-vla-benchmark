@@ -4,7 +4,7 @@
 
 [中文](README.zh-CN.md) · [Website](https://wwwwws12.github.io/space-vla-benchmark/) · [Pipeline](https://wwwwws12.github.io/space-vla-benchmark/#architecture) · [Routes](https://wwwwws12.github.io/space-vla-benchmark/#dataset) · [Results](https://wwwwws12.github.io/space-vla-benchmark/#results) · [Leaderboard](https://wwwwws12.github.io/space-vla-benchmark/#leaderboard) · [Cite](v11/CITATION.md) · [Rights](v11/RIGHTS.md)
 
-[Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [Mars A images and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Tutorial](v11/guide.md)
+[Download by world](https://wwwwws12.github.io/space-vla-benchmark/#mixed-download) · [Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/space-vla-v1.1-rgb-catalog.zip) · [All nine scenes and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb) · [Tutorial](v11/guide.md)
 
 ## Two tasks, 1,800 routes
 
@@ -75,10 +75,10 @@ python -B v11/predict.py v11/examples/route.json
 
 ## Data downloads
 
-[Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/space-vla-v1.1-catalog.zip) · [Mars A images and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) · [Tutorial](v11/guide.md)
+[Frame catalog and development labels](https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/space-vla-v1.1-rgb-catalog.zip) · [All nine scenes and checksums](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb) · [Tutorial](v11/guide.md)
 
 The catalog spans nine scenes and two lighting conditions. It contains 10,744 input records with simulation labels for 180 development routes and 43,330 anonymous input records for 720 test routes.
 
-Images cover 20 Mars A development routes only. Each light has 669 frames. Choose one row and download both lights for 1,338 frames. The three encodings cover the same observations. Images for the other development scenes, all test images, depth, stereo and model responses remain unreleased. Test labels are private.
+All 54,074 frames are available. Choose the original model inputs (1920 × 1080 Q85 JPEG, 12 ZIPs, 5.43 GB) or the smaller copies (960 × 540 Lite, 4 ZIPs, 1.80 GB). For Q85, each world and light has a development ZIP and an anonymous test ZIP. The [Mars A sample](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter) also includes original PNGs for 20 development routes. Test labels remain private. Depth, stereo and model responses are excluded.
 
 Online scoring is closed. The original [approach data v1.0](https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0) remain available.

@@ -3,18 +3,18 @@
   "available": [
     {
       "name": "space-vla-v1.1-code.zip",
-      "bytes": 26125,
-      "sha256": "8e95a9eb1781862ec39492d9805ed3062f28c6bdedf6ba9b97cd13667bfccf4c"
+      "bytes": 26850,
+      "sha256": "a1779898dc7b739e4b8d967c09ddb7af3a0f28e9fc5f049505c010ee6755f769"
     },
     {
       "name": "guide.md",
-      "bytes": 4106,
-      "sha256": "8167ba2cae1767f027d96d2291e25c4a7eba5ef7b8a30e05346d5805e71db27a"
+      "bytes": 4255,
+      "sha256": "d437e766a70c5f04dc07e0fdaeacb4c5957eaa28bc68c3fd91797c67e1fed776"
     },
     {
       "name": "guide.zh-CN.md",
-      "bytes": 3696,
-      "sha256": "71090cfc093367e66d68d2a5f681df60c33dca8e4c17d3ad47d1f6d9d45f9dbc"
+      "bytes": 3789,
+      "sha256": "240c29f2c0f005286a2bc515177c04ab8979d09a08c1d437200458f82192bf4b"
     },
     {
       "name": "scores.json",
@@ -37,7 +37,7 @@
       "sha256": "f9832fabdd1882e73a79560380abff1de18f93479a55a86e5ba600a8f254f686"
     }
   ],
-  "data_status": "partial",
+  "data_status": "rgb_and_dev_labels",
   "older_version": "1.0",
   "older_release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.0",
   "frames": 54074,
@@ -53,6 +53,134 @@
     },
     "sensor_track": "separate",
     "data_links": [
+      {
+        "name": "dev_baseline.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/dev_baseline.zip",
+        "sha256": "409a8c119ee3985c3dd4faed143f93042ff8320822788440d4dd78c42100aaf7",
+        "bytes": 193325968
+      },
+      {
+        "name": "mars-dev-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/mars-dev-baseline-q85.zip",
+        "sha256": "8fad0c184f79e73952a03fc5bf42c9eda98794dc76cea44269b8fb4773e81c76",
+        "bytes": 187747818
+      },
+      {
+        "name": "moon-dev-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/moon-dev-baseline-q85.zip",
+        "sha256": "4b9d1ddfffe55dceb7d679e655ab588df0442666ced9e50ab3fc272a281ec5c3",
+        "bytes": 204272083
+      },
+      {
+        "name": "cabin-dev-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/cabin-dev-baseline-q85.zip",
+        "sha256": "f9489bdf67e1111521cf99ec9486dd65be2f4fad83c3cc2b6e5ec4e8ca3ce66a",
+        "bytes": 185989794
+      },
+      {
+        "name": "dev_second.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/dev_second.zip",
+        "sha256": "cf05cd77bf2236661e46a0c67663a1b4cc7d81b73ea411ad67ece8b89e6acf38",
+        "bytes": 162098566
+      },
+      {
+        "name": "mars-dev-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/mars-dev-second-q85.zip",
+        "sha256": "ca4f15c92bdbe2a6ddf6918c1561635411ccb754fcea9fd84629432a236bb84d",
+        "bytes": 168296778
+      },
+      {
+        "name": "moon-dev-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/moon-dev-second-q85.zip",
+        "sha256": "59f178dda9f24c97e54fc7bee44cf1c2e1c81354ea224d4186636cdcd7ba8cb3",
+        "bytes": 212170065
+      },
+      {
+        "name": "cabin-dev-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/cabin-dev-second-q85.zip",
+        "sha256": "eb34a96bab94b6f88adef7eaeed63f6ab19cbde39b14b082e7545a3716a01091",
+        "bytes": 113399460
+      },
+      {
+        "name": "test-hidden_baseline.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/test-hidden_baseline.zip",
+        "sha256": "bb3baa31971d2e8877bab671e357704788974599d2f0a70f0131c87bbad56c4e",
+        "bytes": 775788873
+      },
+      {
+        "name": "mars-test-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/mars-test-baseline-q85.zip",
+        "sha256": "44bbe96a1306cc59e1cf096f1aff0a1c826eb1390bd4639c1227c9cd41bffa37",
+        "bytes": 744509188
+      },
+      {
+        "name": "moon-test-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/moon-test-baseline-q85.zip",
+        "sha256": "b8db4d9595deb41a94e49bea2e407a69bd88fa5ff7350136d010f0ea23bb4b8a",
+        "bytes": 813915078
+      },
+      {
+        "name": "cabin-test-baseline-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/cabin-test-baseline-q85.zip",
+        "sha256": "f0daf79c896c68e3b77dbfe299fc322f8a50772dee8766f35317e6d1f6a9a0f1",
+        "bytes": 758684221
+      },
+      {
+        "name": "test-hidden_second.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/test-hidden_second.zip",
+        "sha256": "ef1d682e1c77b507d16badd955dc5228eec0951eaa0294eacda0ce8bde9c460c",
+        "bytes": 670546973
+      },
+      {
+        "name": "mars-test-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/mars-test-second-q85.zip",
+        "sha256": "ab0c7ba58c193121ede71859f3eb2988bc5efcc19372587b786c793ac6a86634",
+        "bytes": 670063063
+      },
+      {
+        "name": "moon-test-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/moon-test-second-q85.zip",
+        "sha256": "a7044c72b95649fd19954a7a3fd18398e2677d0841a450f98297e94c621430eb",
+        "bytes": 905744885
+      },
+      {
+        "name": "cabin-test-second-q85.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/cabin-test-second-q85.zip",
+        "sha256": "352139aa5777105710e8434213d856fa211a84ff9725c99f52f68f9786d79a26",
+        "bytes": 465719182
+      },
+      {
+        "name": "space-vla-v1.1-rgb-catalog.zip",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/space-vla-v1.1-rgb-catalog.zip",
+        "sha256": "c5378e339ac890b02b5c162f6c241dcfb89fd901d533291d24826b0f1aea9f31",
+        "bytes": 5373975
+      },
+      {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-rgb/SHA256SUMS",
+        "bytes": 1543,
+        "sha256": "5281fb4c6da72e7a42c6f1014697ac19699dda465a53e9dc3c36d10065148778"
+      }
+    ],
+    "public_rgb": {
+      "scenes": 9,
+      "routes": 900,
+      "frames": 54074,
+      "dev_images": 10744,
+      "test_images": 43330,
+      "formats": {
+        "q85": {
+          "frames": 54074,
+          "bytes": 5430511615
+        },
+        "lite": {
+          "frames": 54074,
+          "bytes": 1801760380
+        }
+      }
+    },
+    "starter_release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter",
+    "starter_links": [
       {
         "name": "mars-a-dev-baseline-lite.zip",
         "url": "https://github.com/wwwwws12/space-vla-benchmark/releases/download/dataset-v1.1-starter/mars-a-dev-baseline-lite.zip",
@@ -101,14 +229,7 @@
         "bytes": 653,
         "sha256": "d28cafa722f5c8de27f2857d8f5cf9c81b395856b13bf9312f694409ede8f243"
       }
-    ],
-    "public_rgb": {
-      "scene": "Mars A",
-      "split": "dev",
-      "routes": 20,
-      "frames": 1338,
-      "test_images": 0
-    }
+    ]
   },
-  "release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-starter"
+  "release": "https://github.com/wwwwws12/space-vla-benchmark/releases/tag/dataset-v1.1-rgb"
 }
