@@ -1,0 +1,16 @@
+﻿model,stage,model_size,effective_inputs,timed_inputs,mean_ms,median_ms,p95_ms,timing_source
+da3metric,depth,checkpoint 1336734448 bytes,25494,25494,51.1498580370678,49.8170419998587,62.04466675001682,depth result.ms
+depth_pro,depth,checkpoint 1904446787 bytes,25494,25494,270.107791714173,270.3977979999763,278.35193615001117,depth result.ms
+lance,P0,3B,18183,18183,372.20508623439474,362.344,423.5239,service response.inference_ms
+lance,P1,3B,21665,21665,376.1718123701823,361.793,424.6696,service response.inference_ms
+lance,P2,3B,21665,21665,377.203915531964,362.313,426.323,service response.inference_ms
+lance,P3,3B,21665,21665,506.4688822986384,511.971,620.3951999999999,service response.inference_ms
+nova,P0,undisclosed,9996,9996,1229.2351289515807,1024.5115,2077.5924999999997,service response.inference_ms
+nova,P1,undisclosed,21665,21665,1280.9374189245327,1060.47,2144.0174,service response.inference_ms
+nova,P2,undisclosed,21665,21665,1260.6384675282713,1052.7,2112.804,service response.inference_ms
+nova,P3,undisclosed,21665,21665,1309.277855388876,1082.887,2191.4699999999993,service response.inference_ms
+qwen,P0,3B,15041,15041,4082.602747756134,4104.078,4282.668,service response.inference_ms
+qwen,P1,3B,21665,21665,2764.056816801293,2103.769,4237.5426,service response.inference_ms
+qwen,P2,3B,21665,21665,2766.090067159012,2105.704,4192.7804,service response.inference_ms
+qwen,P3,3B,21665,21665,2195.167329286868,2133.014,2318.0152,service response.inference_ms
+qwen,P4,3B,36661,0,,,,service response.inference_ms

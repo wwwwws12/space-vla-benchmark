@@ -1,0 +1,10 @@
+task,split,lighting,model,positions,valid,excluded,both_yes,p1_only,p2_only,both_no,changed,changed_pct
+approach,dev,baseline,qwen,6410,6404,6,26,579,14,5785,593,9.2598
+approach,dev,baseline,lance,6410,6410,0,23,434,14,5939,448,6.9891
+approach,dev,baseline,nova,6410,6410,0,116,1323,24,4947,1347,21.014
+mixed,dev,baseline,qwen,5372,5368,4,5,382,7,4974,389,7.2466
+mixed,dev,baseline,lance,5372,5372,0,16,216,10,5130,226,4.207
+mixed,dev,baseline,nova,5372,5372,0,127,894,11,4340,905,16.8466
+mixed,test-hidden,baseline,qwen,21665,21657,8,15,1399,23,20220,1422,6.566
+mixed,test-hidden,baseline,lance,21665,21665,0,62,1113,76,20414,1189,5.4881
+mixed,test-hidden,baseline,nova,21665,21665,0,333,3449,50,17833,3499,16.1505

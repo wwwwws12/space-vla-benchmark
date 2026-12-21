@@ -1,0 +1,228 @@
+{
+  "schema": "parameter extract, not the original protocol files",
+  "frozen_sha256": {
+    "stopping_v2.json": "6ee3e2429b1f99814dc5d27d81b71dc9cb8e1b9d19c6a6f492317b36476141ed",
+    "stopping_v2_p2.json": "6fc292eaf97a3aa1c633a9e98243cb06457eae43a310209fe8ecf00139e70dce"
+  },
+  "estimator": {
+    "form": "straight_approach_map",
+    "uses_bearing": false,
+    "calibration_signal": "rendered_mask_visible_pixel_count",
+    "min_pixels": 400,
+    "distance_grid_R": [
+      0.05,
+      12.0,
+      90
+    ],
+    "n0": {
+      "mars": 0.3,
+      "moon": 0.3,
+      "cabin": 0.3
+    },
+    "window": {
+      "mars": 6,
+      "moon": 10,
+      "cabin": 4
+    },
+    "c": {
+      "mars": 0.6,
+      "moon": 0.6,
+      "cabin": 0.5
+    },
+    "no_algorithmic_stop_frame": null
+  },
+  "shared_box": {
+    "model": "qwen",
+    "policy": "retain_edge",
+    "size_prior_log_k": {
+      "mars": {
+        "Container": 8.056249962086726,
+        "*": 7.946457272117908,
+        "Tank": 7.931430123553541,
+        "Beacon": 7.838254011929047,
+        "Panel": 7.763020291180396,
+        "Rock": 7.471393613916732,
+        "Rover": 8.039942490091429
+      },
+      "moon": {
+        "Lander": 8.781079863627166,
+        "*": 7.755974864002779,
+        "Rover": 6.5087999287808564,
+        "Rock": 8.276977814466749,
+        "Panel": 7.380083233404024,
+        "Container": 8.2465346682534,
+        "Beacon": 7.45997247499855
+      },
+      "cabin": {
+        "Astrobee": 5.8321964642332125,
+        "*": 5.850317869543954,
+        "Int-Ball": 5.4148297303487025,
+        "Container": 5.953969086648982,
+        "Tank": 5.95388180810688,
+        "Instrument": 5.789820218401317
+      }
+    }
+  },
+  "baselines": {
+    "B1": {
+      "mars": {
+        "k": 3,
+        "q": 2
+      },
+      "moon": {
+        "k": 1,
+        "q": 1
+      },
+      "cabin": {
+        "k": 2,
+        "q": 1
+      }
+    },
+    "B2": {
+      "mars": {
+        "c": 0.4
+      },
+      "moon": {
+        "c": 0.6
+      },
+      "cabin": {
+        "c": 2.3
+      }
+    },
+    "B3": {
+      "da3metric": {
+        "worlds": {
+          "mars": {
+            "c": 0.5,
+            "shrink": 0.0
+          },
+          "moon": {
+            "c": 0.2,
+            "shrink": 0.0
+          },
+          "cabin": {
+            "c": 0.7,
+            "shrink": 0.0
+          }
+        },
+        "checkpoint_sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776",
+        "precision_override": null
+      },
+      "depth_pro": {
+        "worlds": {
+          "mars": {
+            "c": 0.4,
+            "shrink": 0.0
+          },
+          "moon": {
+            "c": 0.2,
+            "shrink": 0.0
+          },
+          "cabin": {
+            "c": 0.3,
+            "shrink": 0.1
+          }
+        },
+        "checkpoint_sha256": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce",
+        "precision_override": "fp16"
+      }
+    },
+    "B4": {
+      "single": {
+        "all": 200.75238997432652
+      },
+      "by_kind": {
+        "Astrobee": 249.31220656620832,
+        "Beacon": 142.25770077503714,
+        "Container": 272.88281936307834,
+        "Instrument": 162.09265583768303,
+        "Int-Ball": 235.9504094661717,
+        "Lander": 428.77892731251274,
+        "Panel": 106.32473121377443,
+        "Rock": 110.34386966226474,
+        "Rover": 167.13201479038358,
+        "Tank": 264.9943238503862
+      },
+      "unknown_kind": "single.all"
+    },
+    "B5": {
+      "variant": "logistic",
+      "threshold": 0.6,
+      "kinds": [
+        "Astrobee",
+        "Beacon",
+        "Container",
+        "Instrument",
+        "Int-Ball",
+        "Lander",
+        "Panel",
+        "Rock",
+        "Rover",
+        "Tank"
+      ],
+      "mean": [
+        4.839975316579745,
+        0.05089283135569592,
+        0.09344019574766053,
+        0.12305936997470385,
+        12.911275066212637,
+        0.06838819523269013,
+        0.13147937949300037,
+        0.30211880438895194,
+        0.06034808929247068,
+        0.05401059402194476,
+        0.03603859250851305,
+        0.03064699205448354,
+        0.1373439273552781,
+        0.03944381384790011,
+        0.14018161180476732
+      ],
+      "scale": [
+        1.0958093367112243,
+        0.6564004091109507,
+        0.7744432282253229,
+        0.8564294278438607,
+        9.41720585821226,
+        0.25241087533128337,
+        0.3379238853072158,
+        0.45917647198387673,
+        0.2381306309805541,
+        0.2260386023565949,
+        0.1863861914373562,
+        0.1723593743679053,
+        0.344210070994303,
+        0.19464839942067225,
+        0.3471753555720728
+      ],
+      "weights": [
+        0.946974776323811,
+        -0.14932096292892252,
+        -0.17526096705990268,
+        -0.26978078417804036,
+        0.2735406883347212,
+        0.0951975989402361,
+        0.2357166845564278,
+        -0.05913595319932599,
+        -0.07070844030924821,
+        0.03233547498178094,
+        -0.06432614383624205,
+        0.11323598011384223,
+        -0.29497179301103443,
+        0.07156174947535149,
+        0.03765968700643055
+      ],
+      "bias": -0.1373882892765755,
+      "features": [
+        "log(sqrt(box_area_px))",
+        "log_growth_1",
+        "log_growth_2",
+        "log_growth_3",
+        "steps_since_first_yes",
+        "one_hot_kind"
+      ],
+      "missing": "No stop without current box; missing lag or lag before first Yes gives zero growth. Unknown kind gives all-zero indicators.",
+      "stop": "First valid frame at or after first Yes with probability >= threshold."
+    }
+  },
+  "split": "v1.0 dev baseline"
+}

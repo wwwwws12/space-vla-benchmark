@@ -89,7 +89,11 @@ Calibrating priors and selecting parameters on 40 development routes from the ot
 
 The 22 rows of Table 2 include diagnostics, historical results and unevaluated items. The ranking covers 11 deployable policies under baseline light and nine under the second light. Blanks mean unavailable. In validation.csv, queries are totals and median_iou is a median. Other values are counts.
 
+On the approach task, development calibration, the geometry proxy and typical dimensions supplied by Qwen yielded 1,694, 1,665 and 1,228 successes in 2,160 decisions each. [Size priors](v11/results/prior_comparison.csv) · [Paired prompts](v11/results/p1_p2.csv) · [Stage costs](v11/results/stages.csv) · [Server intervals](v11/results/p4_service_interval.csv)
+
 ## Local verification
+
+Score your predictions using the [development guide](v11/guide.md) and PNG catalog without model services or hidden labels.
 
 Run at the full repository root with Python 3.12. The first two commands check public aggregates. The third reads saved approach replays. Intervals can be checked against published values only.
 

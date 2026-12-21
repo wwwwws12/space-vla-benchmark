@@ -32,6 +32,26 @@ Extract the catalog to DATA. Leave the image ZIPs intact. Replace ZIP_FOLDER wit
 python -I -B DATA/verify_data.py --images ZIP_FOLDER
 ~~~
 
+## Score your predictions on the public development set
+
+Place the PNG catalog ZIP in the code directory. Only the development index and annotations are needed. Their rows have different orders. The converter joins them by split, route, light and frame. Use fresh output names.
+
+~~~shell
+python -m pip install .
+python -I -B prepare_dev.py space-vla-v1.1-png-catalog.zip mixed_dev
+sfb-eval --split dev --data mixed_dev --predictions mixed_dev/never_stop.jsonl --out check.json
+~~~
+
+The example never stops. In each light 72 of 180 routes require no stop, giving 40% decision accuracy, 0% stop success and 0% false stops. Use your own JSONL with one row per route and 180 distinct IDs per model and lighting condition. Use a zero-based stop frame or null. Query counts are optional. Use annotations and distances only for scoring.
+
+~~~json
+{"split":"dev","route_id":"p3_cabin_a_A_000_06","lighting":"baseline","model":"example","stop_frame":null,"queries":0}
+~~~
+
+The rule track uses fixed answers, boxes and odometry. The judge track allows at most two questions per step on current and past images. Declare all inputs for the open track. For leave-one-world-out evaluation, tune on the development sets of two worlds and evaluate on the third. Report each fold and the unweighted average. Maintainers score hidden submissions with frozen settings. The 120,960-row approach replay still requires separate model answers, which are not distributed. The catalog supports direct scoring of mixed development predictions.
+
+config/parameters.json contains the frozen parameter extract and protocol digests. In results/, prior_comparison.csv compares three size sources. geometry_proxy.csv and vlm_prior.csv report paired differences against calibration, with nine Holm-adjusted groups per comparison. p1_p2.csv reports paired prompt differences. method_costs.csv uses counts and stage averages to estimate timed components, leaving missing localization timings blank. p4_service_interval.csv covers only the server interval from claim to storage.
+
 ## Check a submission
 
 Use a UTF-8 JSON array for one method. Supply exactly 720 unique anonymous route IDs per model and lighting combination using the test-hidden index. stop_frame is zero-based or null for no stop. queries is an optional nonnegative integer. A single row only illustrates the format. Online scoring is closed. Use the catalog index below. The checker writes to a new JSONL file without scoring. Model replay data are not included.

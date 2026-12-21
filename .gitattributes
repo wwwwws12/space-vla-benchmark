@@ -26,3 +26,5 @@ v11/config/fusion.json -text
 v11/results/table2.csv -text
 site/dist/v11/table2.csv -text
 site/dist/v11/*.zip binary
+v11/config/parameters.json -text
+v11/results/stages.csv -text

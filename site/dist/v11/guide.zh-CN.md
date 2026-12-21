@@ -32,6 +32,26 @@ sfb-eval --help
 python -I -B DATA/verify_data.py --images ZIP_FOLDER
 ~~~
 
+## 在公开开发集上给自己的预测打分
+
+下载上面的 PNG 目录 ZIP，放到代码根目录。此步骤只用开发集索引和标注，无需下载图像。脚本按划分、路线、光照和帧号关联两个文件，它们的行顺序不同。第一次运行时请使用新的输出目录和文件名。
+
+~~~shell
+python -m pip install .
+python -I -B prepare_dev.py space-vla-v1.1-png-catalog.zip mixed_dev
+sfb-eval --split dev --data mixed_dev --predictions mixed_dev/never_stop.jsonl --out check.json
+~~~
+
+示例始终不停，用于检查文件和计分。每档 180 条中有 72 条无需停车，因此正确率为 40%，应停成功率和误停率均为 0%。换成自己的 JSONL，每行对应一条路线。每个模型与光照组合各交 180 个不同路线 ID。用下列字段，停车填从零开始的帧号，不停车填 null。queries 可省略。标注和距离只用于评分。
+
+~~~json
+{"split":"dev","route_id":"p3_cabin_a_A_000_06","lighting":"baseline","model":"example","stop_frame":null,"queries":0}
+~~~
+
+规则赛道使用固定回答、框及里程计。裁判赛道只允许当前及历史图像，每步最多两问。开放赛道声明所有输入。留一世界时在两个世界的开发集调参，留出第三个世界评测，三折分别报告并计算等权平均。隐藏测试由维护者按冻结配置评分。正式答案未分发，穿越任务 120,960 行逐票回放仍需另备模型回答。目录包可直接评分混合开发集预测。
+
+config/parameters.json 摘录开发集冻结参数及原协议摘要。results/ 下的 prior_comparison.csv 比较三种尺寸来源，geometry_proxy.csv 和 vlm_prior.csv 给出相对开发标定的分组配对。两组各自按九个分组做 Holm 校正。p1_p2.csv 记录同帧问法差异。method_costs.csv 按查询数和各阶段均值估计已计时部分，定位时延留空。p4_service_interval.csv 仅统计认领至落账时间，详见官网。
+
 ## 检查提交
 
 每种方法使用一个 UTF-8 JSON 数组。每个模型和光照组合须有 720 个不同的匿名路线 ID，取自 test-hidden 索引。stop_frame 从 0 计数，不停车填 null。queries 可选，填非负整数。下方单行仅演示格式，在线评分未开放。下面使用目录包中的索引。校验器输出 JSONL，不评分。输出路径须未被占用。模型回放数据未提供。

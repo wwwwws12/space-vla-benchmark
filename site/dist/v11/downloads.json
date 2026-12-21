@@ -3,18 +3,18 @@
   "available": [
     {
       "name": "space-vla-v1.1-code.zip",
-      "bytes": 27318,
-      "sha256": "a2c1d789d8d86537d038e5368a5b009603c85a547064fb7d9719318afbf5ceff"
+      "bytes": 38176,
+      "sha256": "8e6244dc483e882e676c1cb3219ebcc3ec5a258866685fe99d6d8469e499690f"
     },
     {
       "name": "guide.md",
-      "bytes": 4515,
-      "sha256": "900cc6715b263ef7ec84bdbfe074900e4dbecaa20165b7732db7235430fed40d"
+      "bytes": 6557,
+      "sha256": "dabacec224fd6d9561123cf409246c7e02ca9c1d332a60a646c9939d2d00ce33"
     },
     {
       "name": "guide.zh-CN.md",
-      "bytes": 4142,
-      "sha256": "e231c5b7da75ab8ba2e6de5684822fd287423713ef00eb9a8f67ffe2eea96958"
+      "bytes": 6112,
+      "sha256": "017f0d9ff60be204053e0cbc71ee545b2ac542e0929d4c9ed7e8e3d6f43e2fc4"
     },
     {
       "name": "scores.json",

@@ -1,0 +1,2 @@
+task,model,stage,inputs,model_timed,inference_ms,service_timed,definition,unit,timestamp_resolution_s,mean_s,median_s,p95_s,min_s,max_s,p95_method,excluded,evidence,reported_receipt_sha256
+mixed test both lights,Qwen,P4,36661,0,,36661,settled_utc - claimed_utc,s,1,3.051,3,4,2,11,nearest rank,0,"server-reported summary, per-ID matching not performed locally",91fb6b90e562e625b988cea1c78af6228f7aeb5df4d767d23bea8a8f00ff7cb5
