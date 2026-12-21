@@ -38,11 +38,35 @@ B1 询问是否在半径内（P1），B2 直接使用模型报告的米数（P3�
 
 **范围限制**。Qwen 7B 的连续回答一致性有所提高，穿越测试 TRACE 成功数为 220/720，3B 为 225/720。OpenFly 已见场景闭环小样中，13 对里 5 对缺少有效动作，8 个完整配对中原生成功 3 次、融合成功 1 次，均有 5 次进入成功区。
 
+## [组件消融](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#ablation)
+
+在穿越任务的基准光照下，三位裁判分别判断同一批 720 条测试路线。每个条件共 2,160 次判断，成功率指停在成功区内的比例。固定首次 Yes 和停车参数，每次只改一项。
+
+| 配置 | Qwen 框 | 变化（百分点） | 渲染框 | 变化（百分点） |
+|---|---:|---:|---:|---:|
+| 完整算法 | 78.43% | — | 88.43% | — |
+| 改用全部历史 | 73.56% | −4.86 | 90.32% | +1.90 |
+| 取消 400 像素门槛 | 77.50% | −0.93 | 86.76% | −1.67 |
+| 同一世界共用尺寸先验 | 73.75% | −4.68 | 82.96% | −5.46 |
+
+用 Qwen 预测框时，去掉滑动窗口后少成功 105 次。换用仿真渲染框后，去掉窗口反而多成功 41 次。窗口的收益随框来源而变。渲染框仅作诊断。
+
+只用同一世界另外两个场景的 40 条开发路线标定和选参，合计成功率为 77.31%。只用另外两个世界的 120 条开发路线时，成功率降至 19.72%。未见类别使用训练侧各类别先验的中位数。 留出舱内时，720 次判断中有 699 次看见目标并获得合格框。最小估计距离为 1.60 米，始终高于该折 1 米的停车阈值。
+
+<details><summary>如何读三份消融表</summary>
+
+- `ablation.csv` 含 21 个条件的合计及分世界结果。每组与相同框来源的 `full` 比较。三个单因素分别使用全部历史、把面积下限降为 1 像素、改用世界内合并先验。`gained` 和 `lost` 是由失败变为成功及反向变化的判断数。`mean_p0` 和 `mean_p4` 是回放时的平均查询数。渲染框无需定位查询。
+- 里程每步乘以 scale × exp(σZ − σ²/2)，渲染框面积平方根乘以 exp(σZ)。Z 为标准正态随机量，随机种子 20261129，每条路线同一误差类型共用一次抽样。零误差、单位尺度见对应 `full`。差值区间以路线为单位重采样 10,000 次，三位裁判绑定，不包含重复抽取噪声的变异。
+- `holdout.csv` 含 9 个场景和 3 个世界的留出折。仅在来源开发集拟合类别 log(框面积平方根 × 距离) 中位数，按成功数选择先验权重、窗口和阈值比例。`fallback_pairs` 统计缺少类别标定的判断数，留出验证使用来源类别中位数的中位数。
+- `paired_ablations.csv` 含 19 项对照各 9 组双侧精确 McNemar 检验。Holm 校正在每项对照内部进行。合并成功率仅作描述，混合任务的主要检验保持不变。
+
+</details>
+
 ## 鲁棒性与场景迁移
 
 **图像扰动**。从混合任务基准光照测试集中选取 144 条路线，其中 92 条应停、52 条应继续。每条路线由三位裁判分别判断。六种扰动各设三级，每种规则得到 7,776 个原图与扰动图的配对。每个原图判断复用 18 次。 融合估距正确率从 70.60% 降至 65.84%（−4.76 个百分点，95% 区间 [−8.10, −1.32]），分类别框阈值从 65.28% 降至 62.90%（−2.38，区间 [−5.38, +0.71]）。 按整条路线重采样 10,000 次，保留同一路线的裁判和扰动组合。区间描述每种规则自身的变化，不能用来断定两种规则的抗扰性有显著差异。自动核验通过 7,753 对，另对 12 条明确肯定目标可见的 Lance 截断回答逐条人工确认，并补测 11 组 Nova。
 
-**OpenFly · SmallCity** OpenFly 的 SmallCity 未见场景提供了 346 条常规示范轨迹，另有 58 条特殊轨迹单列。我们按固定顺序回放图像，读取原生 STOP 和两种融合规则的停点，不执行模型预测的运动动作。停车位置距示范终点严格小于 20 个评测单位才算成功。 在 319 条共同可评轨迹上，原生 STOP 成功 74 次，原融合 17 次，尺度校正融合 23 次。 1 条目标无法辨认，26 条原生结果缺失或无法解码。与原生 STOP 相比，尺度校正融合的成功率低 15.99 个百分点（95% 区间 −21.00 至 −10.97）。它减少了区外误停，却有 268 条轨迹走到终点仍未停车。各方法的观察长度不同，进入成功区的比例按停车前缀计算，相差 5.02 个百分点。 单独比较两种融合规则时，345 条轨迹可配对。尺度校正使成功数从 18 增到 26，差值为 +2.32 个百分点（95% 区间 −0.58 至 +5.22）。固定轨迹结果未显示可靠的迁移收益。未见场景的闭环导航效果仍待验证。
+**OpenFly · SmallCity** OpenFly 的 SmallCity 未见场景提供了 346 条常规示范轨迹，另有 58 条特殊轨迹单列。我们按固定顺序回放图像，读取原生 STOP 和两种融合规则的停点，不执行模型预测的运动动作。停车位置距示范终点严格小于 20 个评测单位才算成功。 在 319 条共同可评轨迹上，原生 STOP 成功 74 次，原融合 17 次，尺度校正融合 23 次。 1 条轨迹的目标无法辨认。另有 26 条保留了原生输出，但八维动作取整后全为零。官方解码器默认返回动作 0，严格评测仅将首位为 1、其余为 0 的向量视为明确 STOP，因此这 26 条未进入配对。与原生 STOP 相比，尺度校正融合的成功率低 15.99 个百分点（95% 区间 −21.00 至 −10.97）。它减少了区外误停，却有 268 条轨迹走到终点仍未停车。各方法的观察长度不同，进入成功区的比例按停车前缀计算，相差 5.02 个百分点。 单独比较两种融合规则时，345 条轨迹可配对。尺度校正使成功数从 18 增到 26，差值为 +2.32 个百分点（95% 区间 −0.58 至 +5.22）。固定轨迹结果未显示可靠的迁移收益。未见场景的闭环导航效果仍待验证。
 
 <a id="data-index"></a>
 
@@ -57,6 +81,7 @@ B1 询问是否在半径内（P1），B2 直接使用模型报告的米数（P3�
 |[路线族分解](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#families)|[site/dist/downloads/route-families.csv](site/dist/downloads/route-families.csv)|
 |[定位检查、基线选择、较大模型与迁移](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#limitations)|[site/dist/downloads/validation.csv](site/dist/downloads/validation.csv)|
 |[图像变化如何影响停车？](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#robustness)|[stopping.csv](site/dist/downloads/stopping.csv)<br>[visibility.csv](site/dist/downloads/visibility.csv)<br>[comparison.csv](site/dist/downloads/comparison.csv)|
+|[组件消融](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#ablation)|[ablation.csv](site/dist/downloads/ablation.csv)<br>[holdout.csv](site/dist/downloads/holdout.csv)<br>[paired_ablations.csv](site/dist/downloads/paired_ablations.csv)|
 |[OpenFly · SmallCity](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#smallcity)|[smallcity.csv](site/dist/downloads/smallcity.csv)<br>[smallcity_pairs.csv](site/dist/downloads/smallcity_pairs.csv)|
 |[深度和双目数量](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset)|[site/dist/v11/coverage.csv](site/dist/v11/coverage.csv)|
 |[提交格式](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#submit)|[v11/validate_v11_submission.py](v11/validate_v11_submission.py)|

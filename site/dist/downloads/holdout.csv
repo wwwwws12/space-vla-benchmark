@@ -1,0 +1,13 @@
+holdout,fold,dev_pairs,dev_success,n0,window,c,test_pairs,success,fallback_pairs
+leave_scene,isaac_cabin_a,120,109,1.0,6,0.6,240,198,21
+leave_scene,isaac_cabin_b,120,107,3.0,4,0.6,240,179,21
+leave_scene,isaac_cabin_c,120,106,1.0,4,0.5,240,198,21
+leave_scene,isaac_mars_a,120,108,1.0,4,0.7,240,175,0
+leave_scene,isaac_mars_b,120,112,0.3,4,0.6,240,220,18
+leave_scene,isaac_mars_c,120,105,1.0,10,0.5,240,200,0
+leave_scene,isaac_moon_a,120,82,3.0,6,0.5,240,164,0
+leave_scene,isaac_moon_b,120,82,0.3,6,0.7,240,178,0
+leave_scene,isaac_moon_c,120,87,3.0,6,0.6,240,158,0
+leave_world,cabin,360,264,3.0,10,0.5,720,0,426
+leave_world,mars,360,267,1.0,4,0.6,720,155,0
+leave_world,moon,360,275,0.3,6,0.5,720,271,129
