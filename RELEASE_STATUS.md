@@ -27,3 +27,9 @@ Authors, affiliations and code/data licenses remain pending owner confirmation. 
 The public code scope is described in [CODE_SCOPE.md](docs/CODE_SCOPE.md). Original experiment audits and machine-local data remain in the development workspace.
 
 中文：项目介绍页及数据集Release已公开。中英文下载面板使用实际发布附件链接；完整数据按三个世界、两种光照分成六组。署名和代码/数据许可证状态以相应文档为准。
+
+## Additional analyses · 补充分析
+
+[Robustness and transfer](https://wwwwws12.github.io/space-vla-benchmark/#robustness) · [图像扰动与跨场景回放](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#robustness)
+
+Aggregate tables only. The primary comparison and dataset archives are unchanged. 本次仅补充汇总统计，主比较和原数据包保持不变。OpenFly 图像与逐条记录不随附。

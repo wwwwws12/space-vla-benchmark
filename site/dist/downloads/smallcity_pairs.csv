@@ -1,0 +1,4 @@
+method,reference,n,gain,loss,delta_sr_pp,low_pp,high_pp
+scale_mix,native,319,11,62,-15.987461,-21.003135,-10.971787
+w6,native,319,10,67,-17.868339,-22.884013,-12.852665
+scale_mix,w6,345,17,9,2.318841,-0.57971,5.217391

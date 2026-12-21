@@ -1,0 +1,36 @@
+#transfer article{scroll-margin-top:100px;font:400 17px/1.78 var(--sans);color:var(--body)}
+#transfer article+article{margin-top:56px;border-top:1px solid #cbd5db;padding-top:42px}
+#transfer article>h3{font:650 clamp(21px,2.1vw,28px)/1.38 var(--sans);color:var(--ink);letter-spacing:-.026em;margin:0 0 16px}
+#transfer article>p{margin:14px 0}
+#transfer .atlas-frame{margin:25px 0}
+.ext-table table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.ext-scroll{overflow:auto}
+.ext-table :is(td,th){text-align:right;padding:14px 18px;white-space:nowrap;border-bottom:1px solid #dee5ea}
+.ext-table tr:last-child td,.ext-table tbody tr:last-child th{border:0}
+.ext-table th:first-child{text-align:left}
+.ext-table thead{color:#546675}
+.ext-table tbody tr:hover{background:#f4f8f9}
+.ext-table tbody th{font-weight:600;color:var(--ink)}
+.ext-plot label{font-size:14px}
+.ext-plot select{color:#213e52;font:600 15px var(--sans);padding:9px 11px;border:1px solid #adbdc6;border-radius:6px;background:white;max-width:100%}
+.ext-option{padding:18px 28px 0}
+.ext-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:4px;text-align:center;align-items:stretch;font-size:15px}
+.ext-grid b{padding:8px 0;font-size:14px;color:#516673}
+.ext-grid b:first-child,.ext-effect{text-align:left}
+.ext-effect{padding:7px 0;font-weight:600;line-height:1.45}
+.ext-effect small{display:block;color:#526979;font-weight:400}
+.ext-tile{background:var(--tint);border-radius:4px;display:grid;place-items:center;font-weight:600;color:#162b38;box-shadow:inset 0 0 0 1px #233b4e0a}
+.ext-plot p{margin:18px 28px 22px;color:#425a6a;font-size:15px;line-height:1.6}
+.ext-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:20px 0}
+.ext-links .text-link{margin:0}
+@media(max-width:650px){
+#transfer article{font-size:16px}
+#transfer .atlas-top{padding:15px}
+.ext-table :is(td,th){padding:11px 12px;font-size:14px}
+.ext-table tr th:first-child{white-space:normal;min-width:90px;max-width:118px;position:sticky;left:0;background:#f7f9fa;box-shadow:1px 0 #dae3e9}
+.ext-grid{font-size:13px;gap:3px;grid-template-columns:1.95fr repeat(3,1fr)}
+.ext-effect small{font-size:11px}
+.ext-option{padding:10px}
+.ext-plot p{margin:8px 14px 15px}
+.ext-plot select{display:block;margin-top:5px;font-size:14px}
+}

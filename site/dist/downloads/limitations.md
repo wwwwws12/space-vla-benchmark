@@ -2,11 +2,11 @@
 
 ## Task validity
 
-The mainline uses fixed scripted T trajectories. It evaluates visibility judgments and semantic stopping in simulation. It does not establish autonomous route planning, real-robot navigation, manipulation, flight dynamics or historical author-campaign equivalence. Development follows a supplied document independently; legacy UE/AirSim source compatibility is outside the agreed delivery scope and remains unverified.
+The mainline uses fixed scripted T trajectories. It evaluates visibility judgments and semantic stopping in simulation. It does not establish autonomous route planning, real-robot navigation, manipulation, flight dynamics or historical author-campaign equivalence. The separate OpenFly experiments have different inputs and success criteria.
 
 ## Lighting and model differences
 
-Seven of nine TRACE model×world groups worsen under the second lighting, while two improve. TRACE is below delay-only in nine baseline and eight second-light groups. No statistical significance is asserted. Route identities repeat across models and conditions. Nova's native cloud weights and full request transformations are not independently observable (`campaign_match_verified=false`).
+Seven of nine TRACE model×world groups worsen under the second lighting, while two improve. TRACE is below delay-only in nine baseline and eight second-light groups. These approach lighting comparisons are descriptive. Route identities repeat across models and conditions. Nova's native cloud weights and full request transformations are not independently observable (`campaign_match_verified=false`).
 
 ## Online confirmation
 
@@ -25,3 +25,11 @@ MoonA/CabinA first30-route full-frame supplementation was retrospective and desc
 ## Availability
 
 Full image data, third-party assets, weights and private model services are not in this candidate. Licenses and attribution require owner confirmation before publication. The project does not claim that every original document acceptance threshold passed without exception.
+
+## Mixed-task comparisons
+
+The primary comparison was fixed using approach development data. Fusion exceeded the category-specific box threshold by 2.92 percentage points under baseline light (95% route bootstrap interval 0.51 to 5.28). Only Moon × Nova passed two-sided exact McNemar testing after Holm correction across nine groups. Under the second light, the interval included zero and no group passed correction. The image perturbation subset measures changes within each rule on 144 routes. Its 7,776 pairs reuse clean decisions. Twelve truncated Lance responses were manually confirmed and 11 Nova sequences were completed with replacement calls.
+
+## Transfer
+
+The seen-scene OpenFly pilot has eight complete pairs out of 13. Unseen SmallCity results use recorded observations. Among 319 comparable demonstrations, native STOP had 74 successes and scale-corrected fusion had 23. A lower count of stops outside the goal region coexisted with more sequences without any stop. No predicted motion was executed in this replay, so it cannot establish closed-loop success in an unseen environment.

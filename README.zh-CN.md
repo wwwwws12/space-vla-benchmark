@@ -36,7 +36,13 @@ B1 询问是否在半径内（P1），B2 直接使用模型报告的米数（P3�
 
 两档正确率差分别为 +2.92 和 +1.62 个百分点，按路线重采样 10,000 次的 95% 区间为 [0.51, 5.28] 和 [−0.51, 3.84]。每次保留同一路线的三位裁判。每档九个世界与裁判组合分别做双侧精确 McNemar 检验并用 Holm 校正，仅基准光照下月球 × Nova 通过。路线族分解用于描述。第二光照的多样穿越路线少判对 12 个。
 
-**范围限制**。Qwen 7B 的连续回答一致性有所提高，穿越测试 TRACE 成功数为 220/720，3B 为 225/720。OpenFly 仅一个已见场景，13 对中 5 对动作解码失败。完整 8 对中原生成功 3 次、融合 1 次，均有 5 次进入成功区。未验证未见场景收益。
+**范围限制**。Qwen 7B 的连续回答一致性有所提高，穿越测试 TRACE 成功数为 220/720，3B 为 225/720。OpenFly 已见场景闭环小样中，13 对里 5 对缺少有效动作，8 个完整配对中原生成功 3 次、融合成功 1 次，均有 5 次进入成功区。
+
+## 鲁棒性与场景迁移
+
+**图像扰动**。从混合任务基准光照测试集中选取 144 条路线，其中 92 条应停、52 条应继续。每条路线由三位裁判分别判断。六种扰动各设三级，每种规则得到 7,776 个原图与扰动图的配对。每个原图判断复用 18 次。 融合估距正确率从 70.60% 降至 65.84%（−4.76 个百分点，95% 区间 [−8.10, −1.32]），分类别框阈值从 65.28% 降至 62.90%（−2.38，区间 [−5.38, +0.71]）。 按整条路线重采样 10,000 次，保留同一路线的裁判和扰动组合。区间描述每种规则自身的变化，不能用来断定两种规则的抗扰性有显著差异。自动核验通过 7,753 对，另对 12 条明确肯定目标可见的 Lance 截断回答逐条人工确认，并补测 11 组 Nova。
+
+**OpenFly · SmallCity** OpenFly 的 SmallCity 未见场景提供了 346 条常规示范轨迹，另有 58 条特殊轨迹单列。我们按固定顺序回放图像，读取原生 STOP 和两种融合规则的停点，不执行模型预测的运动动作。停车位置距示范终点严格小于 20 个评测单位才算成功。 在 319 条共同可评轨迹上，原生 STOP 成功 74 次，原融合 17 次，尺度校正融合 23 次。 1 条目标无法辨认，26 条原生结果缺失或无法解码。与原生 STOP 相比，尺度校正融合的成功率低 15.99 个百分点（95% 区间 −21.00 至 −10.97）。它减少了区外误停，却有 268 条轨迹走到终点仍未停车。各方法的观察长度不同，进入成功区的比例按停车前缀计算，相差 5.02 个百分点。 单独比较两种融合规则时，345 条轨迹可配对。尺度校正使成功数从 18 增到 26，差值为 +2.32 个百分点（95% 区间 −0.58 至 +5.22）。固定轨迹结果未显示可靠的迁移收益。未见场景的闭环导航效果仍待验证。
 
 <a id="data-index"></a>
 
@@ -50,6 +56,8 @@ B1 询问是否在半径内（P1），B2 直接使用模型报告的米数（P3�
 |[两项任务与主比较](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#v11-results)|[v11/results/table2.csv](v11/results/table2.csv)<br>[v11/results/paired.json](v11/results/paired.json)|
 |[路线族分解](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#families)|[site/dist/downloads/route-families.csv](site/dist/downloads/route-families.csv)|
 |[定位检查、基线选择、较大模型与迁移](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#limitations)|[site/dist/downloads/validation.csv](site/dist/downloads/validation.csv)|
+|[图像变化如何影响停车？](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#robustness)|[stopping.csv](site/dist/downloads/stopping.csv)<br>[visibility.csv](site/dist/downloads/visibility.csv)<br>[comparison.csv](site/dist/downloads/comparison.csv)|
+|[OpenFly · SmallCity](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#smallcity)|[smallcity.csv](site/dist/downloads/smallcity.csv)<br>[smallcity_pairs.csv](site/dist/downloads/smallcity_pairs.csv)|
 |[深度和双目数量](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset)|[site/dist/v11/coverage.csv](site/dist/v11/coverage.csv)|
 |[提交格式](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#submit)|[v11/validate_v11_submission.py](v11/validate_v11_submission.py)|
 |[下载和校验](https://wwwwws12.github.io/space-vla-benchmark/index.zh-CN.html#dataset-downloads)|[site/dist/downloads/dataset-downloads.json](site/dist/downloads/dataset-downloads.json)<br>[site/dist/v11/downloads.json](site/dist/v11/downloads.json)<br>[SHA256SUMS](SHA256SUMS)|
