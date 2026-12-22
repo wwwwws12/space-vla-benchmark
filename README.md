@@ -91,6 +91,8 @@ The 22 rows of Table 2 include diagnostics, historical results and unevaluated i
 
 On the approach task, development calibration, the geometry proxy and typical dimensions supplied by Qwen yielded 1,694, 1,665 and 1,228 successes in 2,160 decisions each. [Size priors](v11/results/prior_comparison.csv) · [Paired prompts](v11/results/p1_p2.csv) · [Stage costs](v11/results/stages.csv) · [Server intervals](v11/results/p4_service_interval.csv)
 
+Under baseline lighting, asking about the specified radius and asking whether the camera is close enough to stop led to different answers on 9.05%, 5.72% and 20.97% of valid approach test pairs for Qwen, Lance and Nova, respectively. On the mixed task the rates were 6.57%, 5.49% and 16.15%. Only pairs with two valid answers count.
+
 ## Local verification
 
 Score your predictions using the [development guide](v11/guide.md) and PNG catalog without model services or hidden labels.

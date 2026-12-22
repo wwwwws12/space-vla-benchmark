@@ -50,7 +50,7 @@ sfb-eval --split dev --data mixed_dev --predictions mixed_dev/never_stop.jsonl -
 
 规则赛道使用固定回答、框及里程计。裁判赛道只允许当前及历史图像，每步最多两问。开放赛道声明所有输入。留一世界时在两个世界的开发集调参，留出第三个世界评测，三折分别报告并计算等权平均。隐藏测试由维护者按冻结配置评分。正式答案未分发，穿越任务 120,960 行逐票回放仍需另备模型回答。目录包可直接评分混合开发集预测。
 
-config/parameters.json 摘录开发集冻结参数及原协议摘要。results/ 下的 prior_comparison.csv 比较三种尺寸来源，geometry_proxy.csv 和 vlm_prior.csv 给出相对开发标定的分组配对。两组各自按九个分组做 Holm 校正。p1_p2.csv 记录同帧问法差异。method_costs.csv 按查询数和各阶段均值估计已计时部分，定位时延留空。p4_service_interval.csv 仅统计认领至落账时间，详见官网。
+config/parameters.json 摘录开发集冻结参数及原协议摘要。results/ 下的 prior_comparison.csv 比较三种尺寸来源，geometry_proxy.csv 和 vlm_prior.csv 给出相对开发标定的分组配对。两组各自按九个分组做 Holm 校正。p1_p2.csv 覆盖穿越与混合任务的基准光照开发集和测试集。按裁判分别比较同一帧的半径提问与停车提问，变化率为 (p1_only + p2_only) / valid。穿越测试集每位裁判有 26,390 个帧对，Qwen 排除 64 对，Nova 包含 21 条同输入补测。method_costs.csv 按查询数和各阶段均值估计已计时部分，定位时延留空。p4_service_interval.csv 仅统计认领至落账时间，详见官网。
 
 ## 检查提交
 

@@ -2,6 +2,9 @@ task,split,lighting,model,positions,valid,excluded,both_yes,p1_only,p2_only,both
 approach,dev,baseline,qwen,6410,6404,6,26,579,14,5785,593,9.2598
 approach,dev,baseline,lance,6410,6410,0,23,434,14,5939,448,6.9891
 approach,dev,baseline,nova,6410,6410,0,116,1323,24,4947,1347,21.014
+approach,test,baseline,qwen,26390,26326,64,63,2330,52,23881,2382,9.0481
+approach,test,baseline,lance,26390,26390,0,86,1425,85,24794,1510,5.7219
+approach,test,baseline,nova,26390,26390,0,361,5471,64,20494,5535,20.9739
 mixed,dev,baseline,qwen,5372,5368,4,5,382,7,4974,389,7.2466
 mixed,dev,baseline,lance,5372,5372,0,16,216,10,5130,226,4.207
 mixed,dev,baseline,nova,5372,5372,0,127,894,11,4340,905,16.8466
