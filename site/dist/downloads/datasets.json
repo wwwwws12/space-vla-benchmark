@@ -255,5 +255,5 @@
   ],
   "unique_routes": 900,
   "captured_frames": 65600,
-  "image_download_available": false
+  "image_download_available": true
 }

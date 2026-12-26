@@ -6,5 +6,11 @@
     "en",
     "zh-CN"
   ],
-  "data_release": "dataset-v1.0"
+  "data_release": "dataset-v1.0",
+  "data_releases": {
+    "approach": "dataset-v1.0",
+    "mixed": "dataset-v1.1-png",
+    "mixed_jpeg": "dataset-v1.1-rgb",
+    "mixed_starter": "dataset-v1.1-starter"
+  }
 }

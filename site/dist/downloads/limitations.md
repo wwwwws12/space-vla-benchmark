@@ -32,4 +32,20 @@ The primary comparison was fixed using approach development data. Fusion exceede
 
 ## Transfer
 
-The seen-scene OpenFly pilot has eight complete pairs out of 13. Unseen SmallCity results use recorded observations. Among 319 comparable demonstrations, native STOP had 74 successes and scale-corrected fusion had 23. A lower count of stops outside the goal region coexisted with more sequences without any stop. No predicted motion was executed in this replay, so it cannot establish closed-loop success in an unseen environment.
+The seen-scene OpenFly pilot has eight complete pairs out of 13. The fixed SmallCity replay uses recorded observations. Among 319 comparable demonstrations, native STOP had 74 successes and scale-corrected fusion had 23. A lower count of stops outside the goal region coexisted with more sequences without any stop. No predicted motion was executed in this replay, so it cannot establish closed-loop success in an unseen environment.
+
+### OpenFly · SmallCity closed-loop navigation
+
+In unseen SmallCity, replacing the stopping rule reduced success from 15.61% (49/314) to 2.23% (7/314). Both policies entered the goal region on about 81% of routes. Fusion made fewer explicit stops outside the region, but reached the 100-step limit without stopping on 177 routes, compared with 20 for the native policy.
+
+OpenFly-Agent-7B chose the movements. The two policies shared the start, instruction, observations and actions until their decisions diverged. For fusion, Qwen2.5-VL-3B checked visibility and localized the target from the first Yes. A size prior calibrated on training data, box changes and travel distance informed stopping. If the native policy stopped first, fusion requested a continuation move from the same navigation model.
+
+The goal region lies strictly within 20 evaluation units of the demonstration endpoint. SR uses the final position even at timeout. OSR counts any visit. False stops count explicit stops outside the region. Each rate uses all 314 pairs. Mean queries include navigation, continuation, visibility and localization calls per route for each policy.
+
+Only native succeeded on 46 routes, only fusion on 4, both on 3 and neither on 261. Differences subtract native from fusion. Rate differences are in percentage points. The 95% intervals use 10,000 paired route bootstrap samples with seed 20261220.
+
+One of 346 regular demonstrations lacked an identifiable target. We ran the remaining 345 routes and excluded 31 pairs with 24 decoding failures, 4 unresolved decodes and 3 unresolved movement decisions. Invalid vectors did not count as explicit stops.
+
+Both renderers used compatibility settings. Software rendering yielded 23 complete pairs from 24 routes with 5 native and 0 fusion successes. GPU rendering yielded 291 from 321 with 44 and 7 successes. Route assignment was not randomized, so differences between groups cannot be attributed to the renderer.
+
+The replay and closed-loop studies share routes. Their sample counts cannot be added.
